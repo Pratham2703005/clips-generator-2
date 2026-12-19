@@ -1,0 +1,36 @@
+# chat-renderer: our own chat design (not a copy of any real messaging app). Pixels are in the 1080x1920 frame.
+width = 1080
+fps = 60
+# First one found is used. The Windows ones are for local tests only; put a free-licence font in public/fonts for the cloud.
+text_fonts = ["../../public/fonts/text.ttf", "C:/Windows/Fonts/seguisb.ttf"]
+emoji_fonts = ["../../public/fonts/emoji.ttf", "C:/Windows/Fonts/seguiemj.ttf"]
+
+[panel]
+x = 64
+y = 190
+w = 952
+header_h = 128
+radius = 44
+# Messages that no longer fit in this height start a fresh page.
+max_body = 830
+pad = 30
+color = "#0B0B0DF5"
+header_color = "#1D1E22FF"
+
+[bubble]
+font_size = 43
+line_gap = 10
+pad_x = 28
+pad_y = 18
+gap = 13
+radius = 34
+max_w = 690
+image_w = 540
+# Bubbles carried over when a page is full.
+keep = 2
+me_color = "#1F7DFF"
+me_text = "#FFFFFF"
+them_color = "#2B2C31"
+them_text = "#FFFFFF"
+# Frames a new bubble takes to pop in.
+pop_frames = 7

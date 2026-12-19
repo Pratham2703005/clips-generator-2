@@ -1,0 +1,28 @@
+# voice-maker: one Gemini call per chat (two voices each). Relative paths are resolved from this file's folder.
+key_env = "GEMINI_API_KEY_2"   # its own key (user, 2026-12-05), so Isha keeps the first one's quota
+# This repo's own .env wins; until it has a key, video-generator's is read in place (nothing is copied).
+env_files = ["../../.env", "../../../video-generator/.env"]
+# Takes the whole chat as one transcript with director notes. Free tier: ~15 calls a day, shared with video-generator.
+model = "gemini-2.5-flash-preview-tts"
+timeout_seconds = 600
+# "Adult voices, never childish": with pitch_up 1.22 the user heard "do chote bche baat kr rhe" (2026-12-05).
+direction = "Perform this text-message conversation as an over-the-top comedy dub, like the most viral text-story Shorts: theatrical, high-energy acting by grown-up adults in their twenties, each in their own natural adult voice, never childish, squeaky or cartoonish. Insults land hard, whining is whiny, written stutters are acted, voices crack on the big reveals, words in CAPITALS are shouted. Fast, snappy pace with almost no gap between lines. The two voices must sound clearly different."
+# Finished pace in words a second (24 Dozzek Shorts: median 4.2, range 3.6-5.8) and how far a take may be sped up for it.
+target_wps = 4.0
+# Pitch and speed raised together after the take (asetrate). 1.0 = off since 2026-12-07: at 1.22 (the hit Shorts' ~+3
+# semitones) our already young, bright voices sounded like small children (user, 2026-12-05). The speed-up keeps pitch.
+pitch_up = 1.0
+max_speed = 1.35
+# How the speed-up stretches: "short" is fast but smears consonants; "standard" is cleaner.
+stretch_window = "short"
+# Pauses inside a take are cut down to this many seconds; 0 keeps them as Gemini made them.
+pause_trim = 0.28
+# A pause after every [boom] punchline, in seconds: the 1 s boom lands in it instead of on the next line (2026-12-07).
+boom_beat = 0.5
+# Silence between two chats, in seconds (a whoosh plays over it).
+chat_gap = 0.35
+loudness_lufs = -14
+# A take whose lines sit in the other person's pitch range is taken again this many times. 0 since 2026-12-05: pitch
+# alone gave false alarms (an excited man near 235 Hz, a deadpan man at 99 Hz), and the ear found every line right.
+voice_retries = 0
+max_wrong_voice = 0.15

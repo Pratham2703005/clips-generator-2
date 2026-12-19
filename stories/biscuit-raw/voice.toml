@@ -1,0 +1,3 @@
+# 2026-12-07 (user): the biscuit story with Gemini's raw voice: no speed-up, no pause trimming.
+max_speed = 1.0
+pause_trim = 0

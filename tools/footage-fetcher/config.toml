@@ -1,0 +1,18 @@
+# footage-fetcher: which channels the parkour footage comes from. Relative paths are resolved from this file's folder.
+raw_dir = "../../public/bg-parkour/raw"
+# One entry per video seen: licence, creator, URL, and whether it was downloaded. Kept in git: it is the proof of the
+# licence on the day we fetched it, and where each Short's credit line comes from.
+sources = "../../public/bg-parkour/sources.json"
+# Only videos whose YouTube licence field contains this are downloaded.
+licence = "Creative Commons"
+
+# max_height: the footage is landscape and gets cropped to 9:16, so more height = a sharper Short.
+[[channels]]
+url = "https://www.youtube.com/@SergiCoffee/videos"
+max_height = 2160
+
+[[channels]]
+url = "https://www.youtube.com/channel/UCjzqmjzrdHwIuTWHFor07yA/videos"
+max_height = 1440
+# not parkour-POV material: a tutorial, talking vlogs
+skip = ["TCFtzf8dJpk", "2W7MczAhkh8", "8IGjjWTOKbQ", "kONZZ6kjsR8"]

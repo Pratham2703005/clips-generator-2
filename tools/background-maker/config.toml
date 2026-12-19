@@ -1,0 +1,45 @@
+# background-maker: random 2-8 s cuts from the approved stretches of the parkour footage.
+# Relative paths are resolved from this file's folder.
+raw_dir = "../../public/bg-parkour/raw"
+sources = "../../public/bg-parkour/sources.json"
+# index.py measures every second here; a person looks at the sheets once and writes down what to leave out.
+index = "../../public/bg-parkour/index.json"
+sheets_dir = "../../work/sheets"
+# Which cuts each Short used, so the next ones pick others.
+history = "../../public/bg-parkour/history.json"
+
+width = 1080
+height = 1920
+fps = 60
+crf = 20
+
+# ---- the cuts
+min_cut = 2.0
+max_cut = 8.0
+# A cut starting within this many seconds of one used in the last `avoid_last` Shorts is skipped (while others exist).
+avoid_gap = 3.0
+avoid_last = 20
+
+# ---- what index.py leaves out by itself (a second is judged on the vertical crop)
+min_brightness = 62      # 0-255: night scenes and dark corridors
+max_brightness = 215     # blown-out sky
+min_motion = 6.0         # mean change between two frames 0.25 s apart: still shots, end boards
+max_black_rows = 0.04    # share of black rows: letterboxed (film-look) shots
+
+# ---- what a person approved (2026-12-02, from the sheets): seconds of each source video that may be used. A video that is
+# not listed is never used. Left out: faces and people up close, fights, masks and film costumes (Spider-Man, Scream,
+# Squid Game guards), logos and awards, talking scenes, end boards, heavy blur. The three forest
+# chases (8ZcAAOkmrEE, VuV2_hRddQ4, VLaX8AsKb4s) were in the first Short: a brown-green smear once cropped, so they are out.
+[use]
+# Sergi Coffee: nearly all of it
+"g80ruOmVEVE" = [[2, 110]]
+"pyyaMUGBrPc" = [[2, 154]]
+"BZNojUPqeLQ" = [[1, 120]]
+# Claudiu Ungureanu: the running only
+"-4YsMgB4RyU" = [[15, 51], [67, 88], [89, 92], [93, 119], [123, 129], [130, 134], [139, 146], [150, 156]]
+"-tLC2fg2QO4" = [[0, 6], [21, 36], [39, 44], [45, 48], [50, 54], [55, 58], [59, 67], [73, 79], [130, 133], [134, 138], [141, 147], [148, 151], [154, 165], [176, 180], [186, 193]]
+"4TQibbmmuxs" = [[80, 92], [99, 106], [118, 138]]
+"F4rTcHYRjs8" = [[16, 21], [22, 27], [45, 49], [50, 53], [55, 63], [74, 80], [91, 94]]
+"FxmwIgsB0pQ" = [[22, 25], [26, 30], [32, 42], [43, 54], [64, 67], [71, 80], [82, 85], [88, 94], [95, 101], [109, 139], [142, 173], [183, 197], [257, 265]]
+"iinhoeE9ooM" = [[0, 12], [42, 60], [61, 67], [95, 103], [108, 114], [129, 228]]
+"qi9iqwrbDxo" = [[0, 9], [22, 70], [72, 98], [100, 105], [107, 121], [123, 137], [139, 164], [166, 190], [191, 207], [208, 247]]

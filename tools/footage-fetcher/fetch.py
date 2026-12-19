@@ -1,0 +1,81 @@
+"""Downloads the Creative Commons parkour footage (video only, no audio: the music in it has its own rights) and records
+every video's licence in sources.json. Safe to re-run: what is already there is kept.
+
+  python tools/footage-fetcher/fetch.py --check     # licences only, no download
+  python tools/footage-fetcher/fetch.py             # licences, then the downloads
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import sys
+import tomllib
+from datetime import date
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+# --force-ipv4: without it yt-dlp hangs on this machine
+YTDLP = [sys.executable, "-m", "yt_dlp", "--force-ipv4", "--no-warnings"]
+
+
+def ytdlp_json(args: list[str], timeout: int = 120) -> dict | None:
+    try:
+        r = subprocess.run(YTDLP + args, capture_output=True, text=True, encoding="utf-8", timeout=timeout)
+        return json.loads(r.stdout) if r.stdout.strip() else None
+    except (subprocess.TimeoutExpired, ValueError):
+        return None
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--check", action="store_true", help="record the licences, download nothing")
+    a = p.parse_args()
+    cfg = tomllib.loads((HERE / "config.toml").read_text(encoding="utf-8"))
+    raw, src = (HERE / cfg["raw_dir"]).resolve(), (HERE / cfg["sources"]).resolve()
+    raw.mkdir(parents=True, exist_ok=True)
+    seen: dict = json.loads(src.read_text(encoding="utf-8")) if src.is_file() else {}
+
+    def save() -> None:
+        src.write_text(json.dumps(seen, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    todo = []
+    for ch in cfg["channels"]:
+        listing = ytdlp_json(["--flat-playlist", "-J", ch["url"]])
+        if not listing:
+            print(f"{ch['url']}: could not list it", flush=True)
+            continue
+        ids = [e["id"] for e in listing["entries"] if e["id"] not in ch.get("skip", [])]
+        for i, vid in enumerate(ids, 1):
+            if vid not in seen:
+                v = ytdlp_json(["--skip-download", "-J", f"https://www.youtube.com/watch?v={vid}"])
+                if not v:
+                    print(f"[{i}/{len(ids)}] {vid}: no answer, try again later", flush=True)
+                    continue
+                seen[vid] = {"title": v.get("title"), "creator": v.get("channel"), "channel_url": v.get("channel_url"),
+                             "url": f"https://www.youtube.com/watch?v={vid}", "licence": v.get("license"),
+                             "seconds": v.get("duration"), "checked": date.today().isoformat(), "file": None}
+                save()
+            ok = cfg["licence"].lower() in (seen[vid]["licence"] or "").lower()
+            print(f"[{i}/{len(ids)}] {'CC ' if ok else 'NO '} {seen[vid]['seconds']:>5} s  {seen[vid]['creator']} | {seen[vid]['title'][:60]}", flush=True)
+            if ok:
+                todo.append((vid, ch["max_height"]))
+    print(f"reusable: {len(todo)} videos, {sum(seen[v]['seconds'] or 0 for v, _ in todo) / 60:.0f} min", flush=True)
+    if a.check:
+        return
+    for i, (vid, height) in enumerate(todo, 1):
+        if seen[vid]["file"] and (raw / seen[vid]["file"]).is_file():
+            continue
+        r = subprocess.run(YTDLP + ["-q", "-f", f"bv*[height<={height}]", "--retries", "5", "-o", str(raw / "%(id)s.%(ext)s"),
+                                    f"https://www.youtube.com/watch?v={vid}"], capture_output=True, text=True, encoding="utf-8")
+        got = [f for f in raw.glob(f"{vid}.*") if f.suffix in (".mp4", ".webm", ".mkv")]
+        if r.returncode or not got:
+            print(f"[{i}/{len(todo)}] {vid}: failed: {r.stderr.strip()[-200:]}", flush=True)
+            continue
+        seen[vid]["file"] = got[0].name
+        save()
+        print(f"[{i}/{len(todo)}] {got[0].name} {got[0].stat().st_size / 1e6:.0f} MB", flush=True)
+
+
+if __name__ == "__main__":
+    main()
