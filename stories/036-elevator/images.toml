@@ -1,0 +1,9 @@
+[monkey]
+shows = "A small brown monkey in a little yellow safety helmet sitting on top of an elevator machine on a roof, a banana in one hand and a wrench in the other"
+snap = "day"
+proof = "a banana AND a wrench"
+
+[button]
+shows = "The metal button panel of an old elevator with one big red glowing button, banana peels on the floor below it"
+snap = "flash"
+proof = "There's a red button"

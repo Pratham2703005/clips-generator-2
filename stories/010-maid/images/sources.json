@@ -1,0 +1,24 @@
+{
+ "ring.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "A close view of one hand with long glossy red nails wearing a big antique sapphire and diamond engagement ring, champagne glass blurred behind. Casual smartphone photo sent in a chat, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, warm household lamp light, a little underexposed, lived-in clutter around. No faces, no text, no logos.",
+  "seed": 1411189090,
+  "same": ""
+ },
+ "bags.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "Three soaked pink designer-style suitcases floating and tipped over in the round stone fountain in front of a large mansion, clothes spilling out into the water, a mop leaning on the fountain's edge. Casual smartphone photo sent in a chat, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, plain daylight, no filter, everything in focus as with a phone's small lens. No people, no text, no logos.",
+  "seed": 412439972,
+  "same": ""
+ }
+}

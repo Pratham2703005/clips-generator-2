@@ -1,0 +1,24 @@
+{
+ "pool.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "A small wet red swimsuit hung up to dry over the back of an empty white plastic chair beside a turquoise hotel swimming pool, two cocktails with little paper umbrellas on the table next to it. Casual smartphone photo sent in a chat, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, plain daylight, no filter, everything in focus as with a phone's small lens. No people, no text, no logos.",
+  "seed": 1440950383,
+  "same": ""
+ },
+ "nails.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "Two hands of two friends held next to each other showing matching glossy pink nails with tiny white boats painted on them, a nail salon table. Casual smartphone photo sent in a chat, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, warm household lamp light, a little underexposed, lived-in clutter around. No faces, no text, no logos.",
+  "seed": 1189460189,
+  "same": ""
+ }
+}

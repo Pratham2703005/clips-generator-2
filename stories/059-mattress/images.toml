@@ -1,0 +1,9 @@
+[truck]
+shows = "An old stained lumpy mattress tied with rope on top of a tiny rusty car"
+snap = "day"
+proof = "some old junk"
+
+[curb]
+shows = "An old stained mattress slashed wide open on a street curb under a street lamp, white stuffing and feathers pouring out of the long cut and covering the wet road"
+snap = "night"
+proof = "by the curb"

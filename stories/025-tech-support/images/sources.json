@@ -1,0 +1,24 @@
+{
+ "laptop.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "A pink laptop taken completely apart on a fluffy rug, screws, cables and circuit boards everywhere, a screwdriver and a bowl of soup next to it. Casual smartphone photo sent in a chat, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, warm household lamp light, a little underexposed, lived-in clutter around. No people, no text, no logos.",
+  "seed": 360042327,
+  "same": ""
+ },
+ "pony.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "A small fat brown pony with a pink ribbon in its mane standing in the open doorway of a messy office full of computers and phones, looking in, a bright parking lot outside behind it. Casual smartphone photo sent in a chat, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, plain daylight, no filter, everything in focus as with a phone's small lens. No people, no text, no logos.",
+  "seed": 1097183606,
+  "same": ""
+ }
+}

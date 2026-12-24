@@ -1,0 +1,24 @@
+{
+ "buffet.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "A giant cruise ship buffet with a mountain of lobsters and shrimp, a big purple feathered hat left on the table beside a full plate. Casual smartphone photo sent in a chat, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, warm household lamp light, a little underexposed, lived-in clutter around. No people, no text, no logos.",
+  "seed": 1547288762,
+  "same": ""
+ },
+ "island.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "A tiny flat desert island with only sand and one camel standing on it, seen from the railing of a big cruise ship, bright blue sea all around. Casual smartphone photo sent in a chat, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, plain daylight, no filter, everything in focus as with a phone's small lens. No people, no text, no logos.",
+  "seed": 975123153,
+  "same": ""
+ }
+}

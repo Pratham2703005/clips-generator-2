@@ -1,0 +1,146 @@
+# One text-story Short a day: the next story of the queue -> voices -> video -> Instagram and YouTube -> a mail with the numbers.
+# Starts at 5:00 IST. GitHub sometimes starts a scheduled run late or not at all, and Gemini or Instagram can have a bad hour, so
+# three later starts follow: each one looks at content/posts.json first and does only what is still missing (usually nothing).
+name: Daily short
+
+on:
+  schedule:
+    - cron: "30 23 * * *"   # 05:00 IST
+    - cron: "11 0 * * *"    # 05:41
+    - cron: "41 1 * * *"    # 07:11
+    - cron: "11 4 * * *"    # 09:41
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Post it. Off = make today's video and only check the Instagram and YouTube sign-ins"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write     # the posts log and the numbers are committed; Instagram's fallback uses a release
+
+concurrency:
+  group: daily
+  cancel-in-progress: false
+
+env:
+  PYTHONUTF8: "1"
+  HF_HUB_DISABLE_TELEMETRY: "1"
+  GH_TOKEN: ${{ github.token }}
+  GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+  IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+  IG_USER_ID: ${{ secrets.IG_USER_ID }}
+  YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+  YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+  YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+  SMTP_USER: ${{ secrets.SMTP_USER }}
+  SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+  REPORT_TO: ${{ secrets.REPORT_TO }}
+
+jobs:
+  short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash         # with pipefail: `| tee` keeps a step's failure
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}     # the newest commit, also for a run that waited behind another one
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Today's story
+        id: queue
+        run: python tools/daily/story_queue.py ${{ inputs.publish == false && '--force' || '' }}
+
+      - name: FFmpeg
+        if: steps.queue.outputs.post == 'yes'
+        timeout-minutes: 8
+        run: |
+          U=https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-linux64-gpl-8.1.tar.xz
+          if curl -fsSL --retry 3 -m 240 -o /tmp/ffmpeg.tar.xz $U; then
+            mkdir -p /tmp/ffmpeg && tar -xJf /tmp/ffmpeg.tar.xz -C /tmp/ffmpeg --strip-components=1
+            sudo ln -sf /tmp/ffmpeg/bin/ffmpeg /tmp/ffmpeg/bin/ffprobe /usr/local/bin/
+          else
+            sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          fi
+          ffmpeg -version | head -1
+
+      - name: Python packages
+        if: steps.queue.outputs.post == 'yes'
+        run: pip install -q -r requirements.txt
+
+      - name: Speech recognition model
+        if: steps.queue.outputs.post == 'yes'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small-v1
+
+      - name: Voices recorded by an earlier try
+        if: steps.queue.outputs.post == 'yes'
+        uses: actions/cache/restore@v4
+        with:
+          path: work/${{ steps.queue.outputs.story }}/lines
+          key: lines-${{ steps.queue.outputs.story }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: lines-${{ steps.queue.outputs.story }}-
+
+      - name: Make the video
+        id: make
+        if: steps.queue.outputs.post == 'yes'
+        run: |
+          mkdir -p work/log
+          python make_short.py "stories/${{ steps.queue.outputs.story }}" 2>&1 | tee work/log/make.txt
+
+      - name: Keep the voices for a later try
+        if: always() && steps.make.outcome != 'skipped' && hashFiles('work/*/lines/*.wav') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: work/${{ steps.queue.outputs.story }}/lines
+          key: lines-${{ steps.queue.outputs.story }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Keep the video
+        if: always() && steps.make.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.queue.outputs.day }}-${{ steps.queue.outputs.story }}-run${{ github.run_number }}-${{ github.run_attempt }}
+          path: |
+            work/${{ steps.queue.outputs.story }}/short.mp4
+            work/${{ steps.queue.outputs.story }}/timeline.json
+            work/${{ steps.queue.outputs.story }}/voice-check.txt
+            work/${{ steps.queue.outputs.story }}/bg.json
+            work/log/
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Instagram
+        id: instagram
+        if: always() && steps.make.outcome == 'success'
+        run: python tools/daily/instagram.py "${{ steps.queue.outputs.story }}" ${{ inputs.publish == false && '--dry-run' || '' }} 2>&1 | tee work/log/instagram.txt
+
+      - name: YouTube
+        id: youtube
+        if: always() && steps.make.outcome == 'success'
+        run: python tools/daily/youtube.py "${{ steps.queue.outputs.story }}" ${{ inputs.publish == false && '--dry-run' || '' }} 2>&1 | tee work/log/youtube.txt
+
+      - name: Save the posts log        # right after posting: this is what stops a second post
+        if: always() && steps.make.outcome == 'success' && inputs.publish != false
+        run: bash tools/daily/save.sh "Posted ${{ steps.queue.outputs.story }}"
+
+      - name: Mail
+        if: always() && (steps.queue.outcome == 'failure' || steps.queue.outputs.post == 'yes') && inputs.publish != false
+        env:
+          STORY: ${{ steps.queue.outputs.story }}
+          OUT_MAKE: ${{ steps.make.outcome }}
+          OUT_INSTAGRAM: ${{ steps.instagram.outcome }}
+          OUT_YOUTUBE: ${{ steps.youtube.outcome }}
+        run: python tools/daily/report.py
+
+      - name: Save the numbers
+        if: always() && steps.queue.outputs.post == 'yes' && inputs.publish != false
+        run: bash tools/daily/save.sh "Numbers of ${{ steps.queue.outputs.day }}"

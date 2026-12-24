@@ -1,0 +1,24 @@
+{
+ "card.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "An old stained red recipe card with a tiny hand-drawn black skull in the corner, held by a hand above a cluttered wooden kitchen drawer. Casual smartphone photo sent in a chat, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, warm household lamp light, a little underexposed, lived-in clutter around. No faces, no text, no logos.",
+  "seed": 1895607766,
+  "same": ""
+ },
+ "tank.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "An almost empty glass fish tank on a television kitchen counter with a big drinking straw in it, one confused goldfish in a last bit of water, empty milk bottles all around. Casual smartphone photo sent in a chat, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, taken at night with the phone's harsh direct flash, dark background, hard shadows. No people, no text, no logos.",
+  "seed": 2143039727,
+  "same": ""
+ }
+}

@@ -1,0 +1,10 @@
+[car]
+shows = "A shiny yellow sports car parked in a snowy driveway at night, porch light reflecting on the hood"
+snap = "night"
+proof = "That car costs more than your LIFE"
+
+[tow]
+shows = "A shiny yellow sports car strapped on the back of a tow truck driving away on a snowy street at night, seen from behind"
+snap = "night"
+proof = "the keys were in it"
+same = "car"

@@ -1,0 +1,24 @@
+{
+ "yacht.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "A big white yacht covered in golden party lights in a dark harbour, fireworks in the sky behind it, seen from a deck with champagne glasses on a silver tray. Casual smartphone photo sent in a chat, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, taken at night under street lamps, grainy, slightly soft. No people, no text, no logos.",
+  "seed": 1496207982,
+  "same": ""
+ },
+ "bottle.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "A tiny model ship inside a glass bottle on a shelf full of colourful sewing thread and fabric rolls, an old sewing machine below. Casual smartphone photo sent in a chat, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, warm household lamp light, a little underexposed, lived-in clutter around. No people, no text, no logos.",
+  "seed": 1598282627,
+  "same": ""
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "cake.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "A gigantic five-layer golden birthday cake covered in shiny gold cream on a kitchen table, a can of shaving foam and a balloon pump half hidden behind it. Casual smartphone photo sent in a chat, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, warm household lamp light, a little underexposed, lived-in clutter around. No people, no text, no logos.",
+  "seed": 77370624,
+  "same": ""
+ },
+ "boom.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "White foam splattered all over a pink birthday backdrop, ring light, camera phone on a stand and gold balloons, shreds of a popped balloon on an empty cake stand. Casual smartphone photo sent in a chat, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, taken at night with the phone's harsh direct flash, dark background, hard shadows. No people, no text, no logos.",
+  "seed": 1904295467,
+  "same": ""
+ }
+}

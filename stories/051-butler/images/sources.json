@@ -1,0 +1,24 @@
+{
+ "cape.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "A ridiculous shiny purple velvet cape with fake white fur on an ironing board in a huge elegant mansion kitchen. Casual smartphone photo sent in a chat, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, warm household lamp light, a little underexposed, lived-in clutter around. No people, no text, no logos.",
+  "seed": 777995633,
+  "same": ""
+ },
+ "uniform.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "A black butler jacket with white gloves and a feather duster neatly laid over a golden antique chair in a marble mansion hallway, muddy sneakers under it. Casual smartphone photo sent in a chat, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, warm household lamp light, a little underexposed, lived-in clutter around. No people, no text, no logos.",
+  "seed": 2082431396,
+  "same": ""
+ }
+}

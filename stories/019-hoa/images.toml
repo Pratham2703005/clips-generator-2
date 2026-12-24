@@ -1,0 +1,10 @@
+[gnome]
+shows = "A small old hand-painted garden gnome with a crooked red hat and a chipped nose standing in a flower bed in front of a neat suburban house"
+snap = "day"
+proof = "an EYESORE"
+
+[gate]
+shows = "A wooden farm gate closed across a narrow suburban road, a small garden gnome with a crooked red hat standing in front of it next to a metal bucket, a folding lawn chair at the side, seen through a windshield"
+snap = "car"
+proof = "A GATE ON THE ROAD"
+same = "gnome"

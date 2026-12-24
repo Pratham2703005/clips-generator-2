@@ -1,0 +1,9 @@
+[door]
+shows = "A closed restaurant bathroom door with a purple handbag and a walking stick leaning beside it, an empty table with four lobster shells in the background"
+snap = "indoor"
+proof = "still in our bathroom"
+
+[apron]
+shows = "A white dishwashing apron and pink rubber gloves hanging next to a gigantic tower of dirty plates in a restaurant kitchen"
+snap = "indoor"
+proof = "Is that an APRON"

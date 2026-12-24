@@ -1,0 +1,24 @@
+{
+ "plane.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "A small white propeller plane with an open side door on a grass airfield, a bright pink parachute backpack lying on the grass in front of it. Casual smartphone photo sent in a chat, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, plain daylight, no filter, everything in focus as with a phone's small lens. No people, no text, no logos.",
+  "seed": 1878191210,
+  "same": ""
+ },
+ "chute.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "A round bright pink parachute floating in a clear blue sky, seen from the ground below, with a cartoon black curly moustache printed flat on the middle of its fabric. Casual smartphone photo sent in a chat, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, plain daylight, no filter, everything in focus as with a phone's small lens. No people, no text, no logos.",
+  "seed": 1470710467,
+  "same": ""
+ }
+}

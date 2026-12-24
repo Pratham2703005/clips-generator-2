@@ -1,0 +1,24 @@
+{
+ "vans.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "Three plain dark vans with flashing blue lights on their roofs parked at night outside a small shop with purple velvet curtains and glowing candles in the window. Casual unedited smartphone camera photo, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, taken at night under street lamps, grainy, slightly soft. No people, no text, no logos.",
+  "seed": 1033419404,
+  "same": ""
+ },
+ "ball.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "A glass crystal ball with a big crack through it on a purple velvet tablecloth, burnt candles, a gold ribbon tied around it. Casual unedited smartphone camera photo, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, warm household lamp light, a little underexposed, lived-in clutter around. No people, no text, no logos.",
+  "seed": 27625341,
+  "same": ""
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "monkey.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "A small brown monkey in a little yellow safety helmet sitting on top of an elevator machine on a roof, a banana in one hand and a wrench in the other. Casual smartphone photo sent in a chat, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, plain daylight, no filter, everything in focus as with a phone's small lens. No faces, no text, no logos.",
+  "seed": 1385667851,
+  "same": ""
+ },
+ "button.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "The metal button panel of an old elevator with one big red glowing button, banana peels on the floor below it. Casual smartphone photo sent in a chat, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, taken at night with the phone's harsh direct flash, dark background, hard shadows. No people, no text, no logos.",
+  "seed": 2117089304,
+  "same": ""
+ }
+}

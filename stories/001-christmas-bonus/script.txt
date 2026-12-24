@@ -1,0 +1,37 @@
+# day: Christmas. The boss keeps the bonus money and hands out mints. The shredder in accounting was broken.
+day: 2026-12-25
+title: HE STOLE THEIR CHRISTMAS BONUS 💀
+chat: Boss 🎅 | me: emma | them: boss
+them (jolly, fake): Merry Christmas! Your bonus is ONE candy cane.
+me (flat): A candy cane. For the whole year.
+them (chuckling): <chuckle> It's the THOUGHT that counts, Emma! [boom]
+me (tight): The company made nine million dollars, sir.
+them (smug): And I THOUGHT about sharing it. For a second.
+me (careful): Max in accounting has twins now.
+them (heartless): Then give him half a candy cane each!
+me (cold): Where did the bonus money go, sir?
+them (bragging): Look out the window! [img: jet.jpg] It has a MINIBAR!
+me (stunned): You bought a JET?!
+them (delighted): Ho, ho, HO! I'm flying to Hawaii tonight! [boom]
+chat: Max (accounting) | me: emma | them: max
+me (furious): He spent our bonuses on a jet.
+them (dry): I know. I paid the invoice.
+me (shocked): And you said NOTHING?!
+them (calm): He told me to put the jet in the company's name. For taxes.
+me (slow): Wait. So who owns the jet?
+them (deadpan): The company. And who's in charge while he's on vacation?
+me (realizing): <gasp> Me. [boom]
+them (warm): Merry Christmas, boss.
+chat: Boss 🏝️ | me: emma | them: boss
+them (roaring): WHERE IS MY JET?! IT LEFT WITHOUT ME!
+me (cheerful): Merry Christmas, sir! It's full. All forty of us.
+them (sputtering): YOU TOOK THE WHOLE OFFICE?!
+me (sunny): And the twins! They love the minibar. It's all juice now.
+them (shouting): I'm standing in the SNOW! In a HAWAIIAN SHIRT!
+me (sweet): I left you a present on the runway. [img: gift.jpg]
+them (tearing paper, hopeful): Is it a ticket?! Is it CASH?!
+me (gentle): It's half a candy cane. [boom]
+them (bellowing): YOU CAN'T DO THIS TO ME ON CHRISTMAS!
+me (concerned): Is it cold out there, sir?
+them (whimpering): It's FREEZING! Did anyone even think about ME?!
+me (warm, slow): [beat] We did. It's the thought that counts. [boom]

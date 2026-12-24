@@ -1,10 +1,16 @@
-# background-maker: random 2-8 s cuts from the approved stretches of the parkour footage.
+# background-maker: random 2-4 s cuts from the approved stretches of the parkour footage.
 # Relative paths are resolved from this file's folder.
 raw_dir = "../../public/bg-parkour/raw"
 sources = "../../public/bg-parkour/sources.json"
 # index.py measures every second here; a person looks at the sheets once and writes down what to leave out.
 index = "../../public/bg-parkour/index.json"
 sheets_dir = "../../work/sheets"
+# The approved stretches as ready vertical clips (cut_clips.py). The clips live in the GitHub release named here; the daily run
+# downloads only the ones it picked. clips.json (in git) says which seconds of which video each clip holds.
+clips_dir = "../../public/bg-parkour/clips"
+clips = "../../public/bg-parkour/clips.json"
+release = "backgrounds"
+clip_encoder = ["-c:v", "h264_qsv", "-global_quality", "24", "-preset", "slower", "-maxrate", "14M", "-bufsize", "28M"]
 # Which cuts each Short used, so the next ones pick others.
 history = "../../public/bg-parkour/history.json"
 
@@ -15,31 +21,84 @@ crf = 20
 
 # ---- the cuts
 min_cut = 2.0
-max_cut = 8.0
+max_cut = 4.2
+# Each cut is the best of this many random ones by how much there is to see below the chat (index.py --low); the opening cut is the
+# best of six times as many. Higher = prettier, but the best shots are used up first.
+best_of = 5
+# A cut that shows less than this (dark, or a plain floor) is taken only when nothing else is left: about the worst sixth.
+min_view = 32
 # A cut starting within this many seconds of one used in the last `avoid_last` Shorts is skipped (while others exist).
-avoid_gap = 3.0
-avoid_last = 20
+avoid_gap = 0.5
+avoid_last = 30
+
+# Which kinds are used. "street" is the reserve: next to the coasters it was mostly one dark handlebar (2026-12-24). It steps in by
+# itself if the coasters can't fill a Short; add it here to use both in turn.
+use_kinds = ["coaster"]
 
 # ---- what index.py leaves out by itself (a second is judged on the vertical crop)
 min_brightness = 62      # 0-255: night scenes and dark corridors
 max_brightness = 215     # blown-out sky
 min_motion = 6.0         # mean change between two frames 0.25 s apart: still shots, end boards
+min_sheet_view = 50      # whole-frame view (`v`): cut_clips.py keeps no stretch below it
 max_black_rows = 0.04    # share of black rows: letterboxed (film-look) shots
 
 # ---- what a person approved (2026-12-02, from the sheets): seconds of each source video that may be used. A video that is
 # not listed is never used. Left out: faces and people up close, fights, masks and film costumes (Spider-Man, Scream,
 # Squid Game guards), logos and awards, talking scenes, end boards, heavy blur. The three forest
 # chases (8ZcAAOkmrEE, VuV2_hRddQ4, VLaX8AsKb4s) were in the first Short: a brown-green smear once cropped, so they are out.
+# 2026-12-24: looked at again below the chat (the lower 60% of the frame), because that is all a viewer sees of it: laps, knees, bare
+# paving and dark ground are out, which left a fifth of the parkour (4 videos are out completely) and two thirds of the bikes.
 [use]
-# Sergi Coffee: nearly all of it
-"g80ruOmVEVE" = [[2, 110]]
-"pyyaMUGBrPc" = [[2, 154]]
-"BZNojUPqeLQ" = [[1, 120]]
+# Sergi Coffee
+"pyyaMUGBrPc" = [[4, 8], [10, 14], [54, 58], [149, 154]]
 # Claudiu Ungureanu: the running only
-"-4YsMgB4RyU" = [[15, 51], [67, 88], [89, 92], [93, 119], [123, 129], [130, 134], [139, 146], [150, 156]]
-"-tLC2fg2QO4" = [[0, 6], [21, 36], [39, 44], [45, 48], [50, 54], [55, 58], [59, 67], [73, 79], [130, 133], [134, 138], [141, 147], [148, 151], [154, 165], [176, 180], [186, 193]]
-"4TQibbmmuxs" = [[80, 92], [99, 106], [118, 138]]
-"F4rTcHYRjs8" = [[16, 21], [22, 27], [45, 49], [50, 53], [55, 63], [74, 80], [91, 94]]
-"FxmwIgsB0pQ" = [[22, 25], [26, 30], [32, 42], [43, 54], [64, 67], [71, 80], [82, 85], [88, 94], [95, 101], [109, 139], [142, 173], [183, 197], [257, 265]]
-"iinhoeE9ooM" = [[0, 12], [42, 60], [61, 67], [95, 103], [108, 114], [129, 228]]
-"qi9iqwrbDxo" = [[0, 9], [22, 70], [72, 98], [100, 105], [107, 121], [123, 137], [139, 164], [166, 190], [191, 207], [208, 247]]
+"4TQibbmmuxs" = [[80, 85], [86, 91], [118, 121], [126, 129], [133, 138]]
+"F4rTcHYRjs8" = [[23, 27], [76, 79]]
+"FxmwIgsB0pQ" = [[72, 80], [88, 92], [95, 100], [109, 121], [150, 160], [183, 188]]
+"iinhoeE9ooM" = [[0, 5], [8, 12], [48, 55], [146, 154], [160, 163], [190, 197], [220, 228]]
+"qi9iqwrbDxo" = [[2, 8], [31, 35], [53, 57], [60, 67], [91, 94], [153, 158], [228, 233], [235, 239]]
+# City bikes (2026-12-23): sky and streets. Left out: people close to the lens, captions, night, the ground filling the frame.
+"yNF9-Hht2GE" = [[25, 53], [90, 105], [129, 132], [150, 160], [180, 183], [541, 549], [564, 574], [592, 607], [616, 623], [636, 641], [660, 664], [717, 723]]
+"AJRhoq23B0w" = [[22, 30], [86, 90], [107, 113], [115, 128], [177, 180], [264, 271]]
+"ivp7uJlMQ8c" = [[118, 124]]
+"Gzbpylt-wiA" = [[84, 95], [388, 396]]
+# Roller coasters from the front seat (2026-12-23): the ride only. Left out: the climb, the station, tunnels, hands, plain sky.
+"8hXVDuXIDgI" = [[38, 78], [79, 117]]
+"5fUY2BqkTR4" = [[57, 66], [70, 74], [77, 87], [95, 101], [106, 110]]
+"WzURxC8YSm8" = [[53, 149]]
+"SRAOQrBjP2Q" = [[54, 61], [69, 80], [81, 106], [109, 122]]
+"U9HW31HE9Tg" = [[54, 60], [62, 64], [66, 73], [75, 78], [80, 88], [90, 92], [95, 113]]
+"zlTNduvEio4" = [[20, 52]]
+"R5TBVoUNsoQ" = [[47, 52], [58, 66], [71, 78], [79, 96]]
+"VVjcVPUR6Ro" = [[340, 348], [357, 389], [393, 402], [403, 416]]
+"t2GpZZRELEg" = [[74, 80], [81, 91], [92, 111]]
+"vKRcG0DN5nY" = [[38, 50], [52, 58], [59, 63], [65, 74], [75, 78], [84, 91], [94, 100]]
+"cWNrsPcHSiI" = [[13, 18], [43, 48], [51, 55], [56, 61], [90, 93], [94, 104], [106, 112], [134, 139], [141, 156]]
+"dZHqRTOEgSA" = [[38, 55], [66, 79], [80, 105]]
+"LyX6zpVSiUc" = [[11, 17], [19, 41], [45, 51], [53, 76]]
+# More front rows of the same channel (2026-12-24). Out: CjAh7btawTo (a seat back in the way), lo2gAJAvxPg (bars and tunnels).
+"6knj0omzA7Y" = [[22, 28], [30, 37], [39, 44], [45, 63]]
+"99gaZmiL4hE" = [[49, 63], [66, 74], [74, 81], [84, 98], [101, 114]]
+"JnDE5SRqCD0" = [[53, 60], [62, 94], [97, 105]]
+"O2De0rVG4x4" = [[42, 51], [52, 63], [64, 69], [70, 73], [74, 82], [85, 88]]
+"RXIZu2y1h2Q" = [[54, 61], [67, 74], [75, 79], [87, 103]]
+"UGRRwBJVmN8" = [[37, 51], [53, 57], [58, 62], [63, 67], [68, 71], [72, 76], [77, 80], [81, 86]]
+"_X7QGQwIxtA" = [[67, 73], [86, 95], [100, 103], [116, 120]]
+"icYxoohJ7hU" = [[32, 36], [38, 42], [44, 48], [49, 52], [54, 57], [58, 69], [75, 80]]
+"mI32quVQaPY" = [[50, 62], [64, 67], [69, 74], [83, 88], [90, 94], [95, 98], [105, 112]]
+"q3g7jsk3BSw" = [[22, 29], [60, 66], [71, 78], [80, 97]]
+"v7yOAuPm8gs" = [[24, 29], [44, 55], [57, 69], [72, 78], [84, 99], [100, 113]]
+"wgNc2MVz9NY" = [[2, 11], [26, 36], [39, 44], [45, 48], [49, 54], [55, 58], [62, 70]]
+"TAcT-sjTOCU" = [[6, 10], [24, 29], [42, 53]]
+"mNdW-zynEM8" = [[67, 117]]
+"jDvCrHK7Tpo" = [[5, 10], [16, 21], [22, 26], [27, 40], [44, 50], [54, 61], [63, 66], [67, 75], [76, 87]]
+"E214fMsFUAg" = [[9, 14], [18, 31], [34, 50], [52, 68], [69, 84]]
+# Skiing is out (2026-12-24): the chat covers the mountains, what stays visible is flat grey snow (OpgzCFmpuvI, EuYBSrsRfcE).
+# Looked at and not used: DFAj1OkS1vs (the pilot's controller is in every frame), O6svXPGWIpo (mostly bare ground),
+# HzIdT4n9d6s and aReEh5do6PM (grey, shaking, a hand on the bar), H3Ofl81GE8Q (a spinning ride: pavement and grey sky),
+# KbosXlTea8I, 3SVxWyeslzs, O0hGngBrxVs, cUqubMAlTIk (one other skier followed around on blank snow).
+
+# One Short stays one kind of footage. Not listed here = street (running and riding through a city: too little good footage
+# for two kinds, 2026-12-24). Each Short takes the kind that was used least lately.
+[kinds]
+coaster = ["8hXVDuXIDgI", "5fUY2BqkTR4", "WzURxC8YSm8", "SRAOQrBjP2Q", "U9HW31HE9Tg", "zlTNduvEio4", "R5TBVoUNsoQ", "VVjcVPUR6Ro", "t2GpZZRELEg", "vKRcG0DN5nY", "cWNrsPcHSiI", "dZHqRTOEgSA", "LyX6zpVSiUc", "6knj0omzA7Y", "99gaZmiL4hE", "JnDE5SRqCD0", "O2De0rVG4x4", "RXIZu2y1h2Q", "UGRRwBJVmN8", "_X7QGQwIxtA", "icYxoohJ7hU", "mI32quVQaPY", "q3g7jsk3BSw", "v7yOAuPm8gs", "wgNc2MVz9NY", "TAcT-sjTOCU", "mNdW-zynEM8", "jDvCrHK7Tpo", "E214fMsFUAg"]

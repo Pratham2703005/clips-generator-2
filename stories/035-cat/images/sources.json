@@ -1,0 +1,24 @@
+{
+ "raccoon.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "A fat raccoon sitting on a velvet armchair wearing a pink silk bow around its neck, holding a chicken leg in its little hands. Casual smartphone photo sent in a chat, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, warm household lamp light, a little underexposed, lived-in clutter around. No faces, no text, no logos.",
+  "seed": 1385622119,
+  "same": ""
+ },
+ "jewels.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "A fat raccoon with a pink silk bow standing in an open safe, wearing several diamond necklaces around its neck. Casual smartphone photo sent in a chat, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, taken at night with the phone's harsh direct flash, dark background, hard shadows. No people, no text, no logos.",
+  "seed": 1291315020,
+  "same": "raccoon"
+ }
+}

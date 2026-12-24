@@ -1,0 +1,24 @@
+{
+ "house.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "A pretty old yellow house with a porch, all its furniture stacked on the front lawn in the sun: armchairs, floor lamps, a grandfather clock, and a fat cat sitting on top of a rolled carpet. Casual unedited smartphone camera photo, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, plain daylight, no filter, everything in focus as with a phone's small lens. No people, no text, no logos.",
+  "seed": 2079510516,
+  "same": ""
+ },
+ "surf.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "A bright flowery surfboard stuck in the sand on a sunny tropical beach, a pink knitted cardigan and a handbag hanging on it, big waves behind. Casual unedited smartphone camera photo, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, plain daylight, no filter, everything in focus as with a phone's small lens. No faces, no text, no logos.",
+  "seed": 2020381800,
+  "same": ""
+ }
+}

@@ -1,86 +1,85 @@
 # The cast. One voice per character for good, so regulars sound the same in every Short.
-# voice: a Gemini prebuilt voice. hz: its measured pitch (video-generator/tools/voice-generator/voice-pitch.json); two
-# people in one chat should be >= 4 semitones apart, or they blur into one person.
+#
+# design: what the voice IS (age, timbre, accent, baseline delivery), one or two sentences. tools/voice-maker/design_voice.py
+#   turns it into a voice of our own and writes its id and measured pitch to voices.json. Mood goes into the script's
+#   (delivery), never in here.
+# Everybody is an adult, always. Two people in one chat need voices >= 2.5 semitones apart, or they blur into one person.
 
-# ---- core cast: come back again and again
-[core.linda]
-name = "Linda"
-voice = "Despina"
-hz = 235
-tag = "American woman, 58, sweet suburban mom"
-notes = "Linda: American woman, 58, sweet suburban mom. Sounds sincere and worried, never winks at the joke."
-
-[core.ray]
-name = "Ray"
-voice = "Algenib"
-hz = 113
-tag = "American man, 61, deep, slow, deadly calm"
-notes = "Ray: American man, 61, Linda's husband. Deep, slow, deadly calm, flat and menacing; never raises his voice."
-
-[core.carol]
-name = "Carol"
-voice = "Sulafat"
-hz = 205
-tag = "American woman, 55, dramatic mom"
-notes = "Carol: American mom, 55, dramatic, nosy and razor sharp; swings from outrage to honey in one line."
-
-[core.tyler]
-name = "Tyler"
-# 2026-12-05 (later): Puck, the closest to a hit Short's boyfriend once pitch-raised. Before: Iapetus. Was Fenrir with "voice jumping up when caught": half his lines came out at 200-350 Hz, a woman's range (user,
-# 2026-12-05: "Tyler ladke ka naam hai, ladke ki voice honi chahiye"). Iapetus won the 2026-12-05 audition: 120 Hz.
-voice = "Puck"
-hz = 121
-tag = "American man, 25, normal low male voice, bad liar"
-notes = "Tyler: American man, 25, a regular guy and a bad liar who talks fast when caught, but always in his own low male voice."
-
+# ---- women
 [core.emma]
 name = "Emma"
-# Leda: 9/10 against a hit Short's girlfriend (pitch-raised); Tyler's Puck 6/10 against its boyfriend (2026-12-05).
-voice = "Leda"
-hz = 258
-tag = "American woman, 25, playful, amused"
-notes = "Emma: American woman, 25, Tyler's girlfriend, amused and always one step ahead of him."
+gender = "female"
+design = "A 24-year-old American woman with a smooth, silky, bright voice and a slight natural breathiness, playful and self-assured, like someone talking with a half smile."
+
+[core.vanessa]
+name = "Vanessa"
+gender = "female"
+design = "A 34-year-old American wife with a low, velvety, smoky voice, slightly husky and very smooth, elegant, icy and commanding, like a film-noir femme fatale."
+
+[core.kayla]
+name = "Kayla"
+gender = "female"
+design = "A 25-year-old glamorous American woman from Los Angeles with an airy, breathy, honeyed valley-girl voice, soft vocal fry and lazy drawn-out vowels, sweet, flirty and completely clueless."
+
+# Kayla with the act dropped: for the line where it turns out she was never clueless.
+[core.kayla_real]
+name = "Kayla"
+gender = "female"
+design = "A 27-year-old American woman with a low, cool, silky and intelligent voice, precise and quietly amused, unhurried and very sure of herself."
 
 [core.mia]
 name = "Mia"
-# The flirty young woman (user, 2026-12-05). Vindemiatrix: lowest and breathiest of six auditioned voices (165 Hz).
-voice = "Vindemiatrix"
-hz = 165
-tag = "American woman, 23, warm, breathy, flirty"
-notes = "Mia: American woman, 23, flirty and confident, a warm, slightly breathy, playful voice with a smile in it; never shrill."
+gender = "female"
+design = "A 27-year-old American woman with a warm, low, breathy and intimate voice, smooth like a late-night radio host, flirty and confident."
+
+[core.brooke]
+name = "Brooke"
+gender = "female"
+design = "A 26-year-old American woman with a crisp, smooth, cold and expensive-sounding voice, a mean-girl influencer who is arrogant, mocking and bored by everyone."
+
+[core.diane]
+name = "Diane"
+gender = "female"
+design = "A 57-year-old American woman with a rich, mature, smoky and smooth voice, glamorous and sharp-tongued, like a wealthy widow with a glass of wine."
+
+[core.carol]
+name = "Carol"
+gender = "female"
+design = "A 52-year-old American mom from the East Coast with a warm, full, theatrical voice, lively, quick and expressive."
+
+[core.linda]
+name = "Linda"
+gender = "female"
+design = "A 74-year-old American grandmother with an audibly aged, thin, slightly shaky and crackly voice, sweet, slow and innocent."
+
+# ---- men
+[core.tyler]
+name = "Tyler"
+gender = "male"
+design = "A 25-year-old American man with a clear, natural, mid-low voice, an ordinary likeable guy, expressive and quick."
+# Puck since 2026-12-05. Before: Fenrir with "voice jumping up when caught" came out at 200-350 Hz, a woman's range.
 
 [core.max]
 name = "Max"
-voice = "Sadachbia"
-hz = 168
-tag = "American man, 25, dry best friend"
-notes = "Max: American man, 25, Tyler's best friend, dry and unbothered, enjoys watching Tyler panic."
+gender = "male"
+design = "A 26-year-old American man with a dry, relaxed, slightly raspy low voice, deadpan and unbothered, everybody's funniest friend."
 
-# ---- guests: a role for one Short ("Babe", "Ex", "Boss"...). Any script can use them.
-[guest.scammer]
-name = "Scammer"
-voice = "Sadachbia"
-hz = 168
-tag = "American man, 24, cracking voice"
-notes = "Scammer: American man, 24, overconfident at first, then more and more panicked, voice cracking."
+[core.brad]
+name = "Brad"
+gender = "male"
+design = "A 30-year-old American man with a very deep, thick, low chest voice, cocky, smug and self-satisfied, relaxed."
 
-[guest.babe]
-name = "Babe"
-voice = "Leda"
-hz = 258
-tag = "American woman, 24, bright, playful"
-notes = "Babe: American woman, 24, bright, playful, quick to get suspicious."
+[core.ray]
+name = "Ray"
+gender = "male"
+design = "A 60-year-old American man with a very deep, gravelly, slow voice, calm and quietly menacing, never raising it."
 
-[guest.ex]
-name = "Ex"
-voice = "Autonoe"
-hz = 193
-tag = "American woman, 26, dry, sarcastic"
-notes = "Ex: American woman, 26, dry, sarcastic, unbothered."
+[core.leo]
+name = "Leo"
+gender = "male"
+design = "A 24-year-old American man with a light, bright, high tenor voice, fast-talking, overconfident and slightly nasal, easily rattled."
 
-[guest.boss]
+[core.boss]
 name = "Boss"
-voice = "Charon"
-hz = 123
-tag = "American man, 50, loud, impatient"
-notes = "Boss: American man, 50, loud, impatient, always sure he is right."
+gender = "male"
+design = "A 52-year-old American businessman with a deep, heavy, impatient voice, pompous and always sure he is right."

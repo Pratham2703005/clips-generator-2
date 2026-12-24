@@ -1,0 +1,207 @@
+{
+ "vanessa": {
+  "tries": {
+   "1": {
+    "voice": "voice_vjep5202x23f",
+    "hz": 163,
+    "design": "A 34-year-old American wife with a low, velvety, smoky voice, slightly husky and very smooth, elegant and dangerously calm, unhurried and seductive."
+   },
+   "2": {
+    "voice": "voice_27bl97ud6pou",
+    "hz": 134,
+    "design": "A 34-year-old American wife with a low, velvety, smoky voice, slightly husky and very smooth, elegant, icy and commanding, like a film-noir femme fatale."
+   }
+  },
+  "voice": "voice_27bl97ud6pou",
+  "hz": 134,
+  "design": "A 34-year-old American wife with a low, velvety, smoky voice, slightly husky and very smooth, elegant, icy and commanding, like a film-noir femme fatale."
+ },
+ "kayla": {
+  "tries": {
+   "1": {
+    "voice": "voice_wjbdfp8uilnf",
+    "hz": 196,
+    "design": "A 25-year-old glamorous American woman from Los Angeles with an airy, breathy, honeyed valley-girl voice, soft vocal fry and lazy drawn-out vowels, sweet, flirty and completely clueless."
+   }
+  },
+  "voice": "voice_wjbdfp8uilnf",
+  "hz": 196,
+  "design": "A 25-year-old glamorous American woman from Los Angeles with an airy, breathy, honeyed valley-girl voice, soft vocal fry and lazy drawn-out vowels, sweet, flirty and completely clueless."
+ },
+ "emma": {
+  "tries": {
+   "1": {
+    "voice": "voice_2hd260o4smtr",
+    "hz": 174,
+    "design": "A 24-year-old American woman with a smooth, silky, bright voice and a slight natural breathiness, playful and self-assured, like someone talking with a half smile."
+   }
+  },
+  "voice": "voice_2hd260o4smtr",
+  "hz": 174,
+  "design": "A 24-year-old American woman with a smooth, silky, bright voice and a slight natural breathiness, playful and self-assured, like someone talking with a half smile."
+ },
+ "mia": {
+  "tries": {
+   "1": {
+    "voice": "voice_wopmuruzjfc2",
+    "hz": 176,
+    "design": "A 27-year-old American woman with a warm, low, breathy and intimate voice, smooth like a late-night radio host, flirty and confident."
+   }
+  },
+  "voice": "voice_wopmuruzjfc2",
+  "hz": 176,
+  "design": "A 27-year-old American woman with a warm, low, breathy and intimate voice, smooth like a late-night radio host, flirty and confident."
+ },
+ "brooke": {
+  "tries": {
+   "1": {
+    "voice": "voice_ib4chiqpe9h8",
+    "hz": 186,
+    "design": "A 26-year-old American woman with a crisp, smooth, cold and expensive-sounding voice, a mean-girl influencer who is arrogant, mocking and bored by everyone."
+   }
+  },
+  "voice": "voice_ib4chiqpe9h8",
+  "hz": 186,
+  "design": "A 26-year-old American woman with a crisp, smooth, cold and expensive-sounding voice, a mean-girl influencer who is arrogant, mocking and bored by everyone."
+ },
+ "tyler": {
+  "tries": {
+   "1": {
+    "voice": "voice_dmk6lxx2lkdt",
+    "hz": 123,
+    "design": "A 25-year-old American man with a clear, natural, mid-low voice, an ordinary likeable guy, expressive and quick."
+   }
+  },
+  "voice": "voice_dmk6lxx2lkdt",
+  "hz": 123,
+  "design": "A 25-year-old American man with a clear, natural, mid-low voice, an ordinary likeable guy, expressive and quick."
+ },
+ "max": {
+  "tries": {
+   "1": {
+    "voice": "voice_5lffodyyiqca",
+    "hz": 91,
+    "design": "A 26-year-old American man with a dry, relaxed, slightly raspy low voice, deadpan and unbothered, everybody's funniest friend."
+   }
+  },
+  "voice": "voice_5lffodyyiqca",
+  "hz": 91,
+  "design": "A 26-year-old American man with a dry, relaxed, slightly raspy low voice, deadpan and unbothered, everybody's funniest friend."
+ },
+ "brad": {
+  "tries": {
+   "1": {
+    "voice": "voice_r0wwxs15vjvv",
+    "hz": 205,
+    "design": "A 30-year-old American man with a deep, booming, cocky gym-bro voice, smug and loud, always laughing at other people."
+   },
+   "2": {
+    "voice": "voice_qug4gjek5qjl",
+    "hz": 98,
+    "design": "A 30-year-old American man with a very deep, thick, low chest voice, cocky, smug and self-satisfied, relaxed."
+   }
+  },
+  "voice": "voice_qug4gjek5qjl",
+  "hz": 98,
+  "design": "A 30-year-old American man with a very deep, thick, low chest voice, cocky, smug and self-satisfied, relaxed."
+ },
+ "diane": {
+  "tries": {
+   "1": {
+    "voice": "voice_6qblqmlzz5v1",
+    "hz": 150,
+    "design": "A 57-year-old American woman with a rich, mature, smoky and smooth voice, glamorous and sharp-tongued, like a wealthy widow with a glass of wine."
+   }
+  },
+  "voice": "voice_6qblqmlzz5v1",
+  "hz": 150,
+  "design": "A 57-year-old American woman with a rich, mature, smoky and smooth voice, glamorous and sharp-tongued, like a wealthy widow with a glass of wine."
+ },
+ "linda": {
+  "tries": {
+   "1": {
+    "voice": "voice_eec4yzwwq0x6",
+    "hz": 184,
+    "design": "A 66-year-old American grandmother with a soft, sweet, slightly crackly voice, gentle and innocent."
+   },
+   "2": {
+    "voice": "voice_wx0dehq891w2",
+    "hz": 180,
+    "design": "A 74-year-old American grandmother with an audibly aged, thin, slightly shaky and crackly voice, sweet, slow and innocent."
+   }
+  },
+  "voice": "voice_wx0dehq891w2",
+  "hz": 180,
+  "design": "A 74-year-old American grandmother with an audibly aged, thin, slightly shaky and crackly voice, sweet, slow and innocent."
+ },
+ "ray": {
+  "tries": {
+   "1": {
+    "voice": "voice_9y6m7tnm4j9z",
+    "hz": 108,
+    "design": "A 60-year-old American man with a very deep, gravelly, slow voice, calm and quietly menacing, never raising it."
+   }
+  },
+  "voice": "voice_9y6m7tnm4j9z",
+  "hz": 108,
+  "design": "A 60-year-old American man with a very deep, gravelly, slow voice, calm and quietly menacing, never raising it."
+ },
+ "boss": {
+  "tries": {
+   "1": {
+    "voice": "voice_ezb7vaq8lood",
+    "hz": 198,
+    "design": "A 52-year-old American businessman with a loud, impatient, slightly nasal voice, pompous and always sure he is right."
+   },
+   "2": {
+    "voice": "voice_nynjak201d2j",
+    "hz": 148,
+    "design": "A 52-year-old American businessman with a deep, heavy, impatient voice, pompous and always sure he is right."
+   }
+  },
+  "voice": "voice_nynjak201d2j",
+  "hz": 148,
+  "design": "A 52-year-old American businessman with a deep, heavy, impatient voice, pompous and always sure he is right."
+ },
+ "carol": {
+  "tries": {
+   "1": {
+    "voice": "voice_ywwd1vdjkodm",
+    "hz": 209,
+    "design": "A 52-year-old American mom from the East Coast with a warm, full, theatrical voice, lively, quick and expressive."
+   }
+  },
+  "voice": "voice_ywwd1vdjkodm",
+  "hz": 209,
+  "design": "A 52-year-old American mom from the East Coast with a warm, full, theatrical voice, lively, quick and expressive."
+ },
+ "kayla_real": {
+  "tries": {
+   "1": {
+    "voice": "voice_4o6cdye84xf1",
+    "hz": 143,
+    "design": "A 27-year-old American woman with a low, cool, silky and intelligent voice, precise and quietly amused, unhurried and very sure of herself."
+   }
+  },
+  "voice": "voice_4o6cdye84xf1",
+  "hz": 143,
+  "design": "A 27-year-old American woman with a low, cool, silky and intelligent voice, precise and quietly amused, unhurried and very sure of herself."
+ },
+ "leo": {
+  "tries": {
+   "1": {
+    "voice": "voice_chftgkky75in",
+    "hz": 142,
+    "design": "A 24-year-old American man with a light, bright, high tenor voice, fast-talking, overconfident and slightly nasal, easily rattled."
+   },
+   "2": {
+    "voice": "voice_aogp7xdka3a8",
+    "hz": 145,
+    "design": "A 24-year-old American man with a light, bright, high tenor voice, fast-talking, overconfident and slightly nasal, easily rattled."
+   }
+  },
+  "voice": "voice_chftgkky75in",
+  "hz": 142,
+  "design": "A 24-year-old American man with a light, bright, high tenor voice, fast-talking, overconfident and slightly nasal, easily rattled."
+ }
+}

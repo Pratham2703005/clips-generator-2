@@ -1,0 +1,9 @@
+[plane]
+shows = "A small white propeller plane with an open side door on a grass airfield, a bright pink parachute backpack lying on the grass in front of it"
+snap = "day"
+proof = "going skydiving"
+
+[chute]
+shows = "A round bright pink parachute floating in a clear blue sky, seen from the ground below, with a cartoon black curly moustache printed flat on the middle of its fabric"
+snap = "day"
+proof = "IT OPENED"

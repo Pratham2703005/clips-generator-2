@@ -1,9 +1,10 @@
 """Makes our own sounds and music bed from maths: no samples, so no licence and no credit.
 
-  python tools/sound-maker/make_sounds.py     -> public/sfx/{send,receive,hit,switch}.wav, public/music/bed1.wav
+  python tools/sound-maker/make_sounds.py     -> public/sfx/{send,receive,hit,switch}.wav, public/music/bed1.flac ... bed4.flac
 """
 from __future__ import annotations
 
+import subprocess
 import wave
 from pathlib import Path
 
@@ -20,6 +21,10 @@ def save(path: Path, x: np.ndarray, peak: float) -> None:
     with wave.open(str(path), "wb") as w:
         w.setnchannels(1), w.setsampwidth(2), w.setframerate(SR)
         w.writeframes((x * 32767).astype("<i2").tobytes())
+    if path.suffix == ".flac":                                         # the long beds: half the size in git, nothing lost
+        raw = path.replace(path.with_suffix(".wav"))
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-compression_level", "12", str(path)], check=True)
+        raw.unlink()
 
 
 def t(s: float) -> np.ndarray:
@@ -65,7 +70,20 @@ def note(n: int) -> float:
     return 440 * 2 ** ((n - 69) / 12)
 
 
-def bed(bars: int = 8, bpm: float = 142.0) -> np.ndarray:
+# Every bed: 8 bars of roots, a 16-step riff over D (None = rest), and how it is played. One per Short, picked by its name.
+BEDS = {
+    "bed1": {"bpm": 142.0, "roots": [38, 38, 34, 36, 38, 38, 41, 36], "fall": 9, "gain": 0.17,          # sneaky
+             "riff": [62, None, 65, 62, None, 69, 68, None, 62, None, 65, 62, None, 60, 61, None]},
+    "bed2": {"bpm": 128.0, "roots": [38, 38, 38, 38, 34, 34, 33, 33], "fall": 14, "gain": 0.2,          # tiptoe, a plan forming
+             "riff": [62, None, None, 62, None, None, 68, 67, 62, None, None, 62, 65, None, 61, None]},
+    "bed3": {"bpm": 150.0, "roots": [38, 36, 34, 33, 38, 36, 34, 33], "fall": 6, "gain": 0.16,          # descending, trouble
+             "riff": [74, None, 69, None, 65, None, 69, None, 74, 72, None, 69, None, 65, None, None]},
+    "bed4": {"bpm": 136.0, "roots": [38, 38, 41, 41, 43, 43, 36, 36], "fall": 8, "gain": 0.17,          # swagger
+             "riff": [62, None, 62, 65, None, 67, None, 62, None, 62, 65, None, 69, None, 67, 65]},
+}
+
+
+def bed(bars: int = 8, bpm: float = 142.0, roots: list = (), riff: list = (), fall: float = 9, gain: float = 0.17) -> np.ndarray:
     """A tense, playful half-time loop in D minor, with room in the middle for voices."""
     beat = 60 / bpm
     total = int(round(bars * 4 * beat * SR))
@@ -79,8 +97,6 @@ def bed(bars: int = 8, bpm: float = 142.0) -> np.ndarray:
     kick = sweep(150, 46, 0.28, 32) * np.exp(-kx * 11)
     snare = highpass(rng.standard_normal(len(sx)), 900) * np.exp(-sx * 24) + np.sin(2 * np.pi * 190 * sx) * np.exp(-sx * 30)
     hat = highpass(rng.standard_normal(len(hx)), 7000) * np.exp(-hx * 95)
-    roots = [38, 38, 34, 36, 38, 38, 41, 36]                                                # D D Bb C, D D F C
-    riff = [62, None, 65, 62, None, 69, 68, None, 62, None, 65, 62, None, 60, 61, None]     # plucked, a bit sneaky
     for b in range(bars):
         b0 = b * 4 * beat
         for k in ((0, 1.5, 2.75) if b % 2 else (0, 2.5)):
@@ -99,9 +115,9 @@ def bed(bars: int = 8, bpm: float = 142.0) -> np.ndarray:
         for s, n in enumerate(riff):
             if n is not None and not (b % 4 == 3 and s > 11):
                 px = t(0.34)
-                hz = note(n + (roots[b % 8] - 38 if roots[b % 8] in (34, 36) else 0))
-                pluck = sum(np.sin(2 * np.pi * hz * k * px) / k ** 1.4 * np.exp(-px * (9 + 4 * k)) for k in (1, 2, 3, 5))
-                put(b0 + s * beat / 4, pluck * np.minimum(1, px / 0.002), 0.17)
+                hz = note(n + (roots[b % 8] - 38 if roots[b % 8] in (33, 34, 36) else 0))
+                pluck = sum(np.sin(2 * np.pi * hz * k * px) / k ** 1.4 * np.exp(-px * (fall + 4 * k)) for k in (1, 2, 3, 5))
+                put(b0 + s * beat / 4, pluck * np.minimum(1, px / 0.002), gain)
     out[:len(out) - total] += out[total:]                          # tails wrap round: the loop has no seam
     return np.tanh(out[:total] * 0.9)
 
@@ -120,7 +136,7 @@ def whoosh(s: float, f0: float, f1: float) -> np.ndarray:
     x, n = t(s), noise(s)
     fc = f0 * (f1 / f0) ** (x / s)                                     # exponential sweep, one cutoff per sample
     a = 1 - np.exp(-2 * np.pi * fc / SR)
-    lo, lo2 = np.zeros_like(n), np.zeros_like(n)
+    lo2 = np.zeros_like(n)
     y = y2 = 0.0
     for i in range(len(n)):                                            # two one-pole stages: a soft 12 dB slope
         y += a[i] * (n[i] - y)
@@ -183,5 +199,7 @@ if __name__ == "__main__":
     save(sfx / "receive.wav", blip(760, 430), 0.5)
     save(sfx / "hit.wav", hit(), 0.8)
     save(sfx / "switch.wav", switch(), 0.5)
-    save(ROOT / "public" / "music" / "bed1.wav", np.tile(bed(), 10), 0.8)
+    for name, how in BEDS.items():
+        x = bed(**how)
+        save(ROOT / "public" / "music" / f"{name}.flac", np.tile(x, -(-130 * SR // len(x))), 0.8)      # longer than any Short
     print("sounds made")

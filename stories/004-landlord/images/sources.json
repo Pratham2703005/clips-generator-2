@@ -1,0 +1,24 @@
+{
+ "cookies.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "An open round metal tin full of homemade chocolate chip cookies on a doormat in an apartment building hallway, next to it a thick stapled stack of printed paper with a pen on top. Casual smartphone photo sent in a chat, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, taken at night with the phone's harsh direct flash, dark background, hard shadows. No people, no text, no logos.",
+  "seed": 1580022437,
+  "same": ""
+ },
+ "hottub.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "A bubbling round hot tub on a luxury penthouse terrace above a city on a sunny day, on its edge a ball of pink wool with knitting needles, a pair of eyeglasses and a plate of chocolate chip cookies, nobody in the picture. Casual smartphone photo sent in a chat, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, plain daylight, no filter, everything in focus as with a phone's small lens. No people, no text, no logos.",
+  "seed": 1089123601,
+  "same": ""
+ }
+}

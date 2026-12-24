@@ -1,6 +1,6 @@
 """Draws the chat panel as transparent PNGs, timed to the voice.
 
-  python tools/chat-renderer/render_chat.py stories/duck     -> work/duck/chat/*.png, chat.ffconcat, pops.json
+  python tools/chat-renderer/render_chat.py stories/001-porsche     -> work/001-porsche/chat/*.png, chat.ffconcat, pops.json
 
 Each sentence of a line is its own bubble and appears when it is said. A full page starts again from its last two
 bubbles, and a new chat resets the panel with the new contact's name.
@@ -9,16 +9,22 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 import sys
 import tomllib
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+import story as st  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 SS = 2                      # drawn at twice the size, then halved: smooth edges
 EMOJI = re.compile("[\U0001F000-\U0001FAFF☀-➿⬀-⯿]")
+EMOJI_URL = "https://raw.githubusercontent.com/googlefonts/noto-emoji/v2.047/png/128/emoji_u{:x}.png"
 AVATARS = ["#FF6A4D", "#3DB8A5", "#F2B33D", "#7D6BF2", "#E05C9B", "#4C9BE8"]
 
 
@@ -30,24 +36,44 @@ class Pen:
                 if p.is_file():
                     return str(p)
             sys.exit(f"no font found: {names}")
-        self.text, self.emoji = font(cfg["text_fonts"]), font(cfg["emoji_fonts"])
+        self.text = font(cfg["text_fonts"])
+        self.pics = (HERE / cfg["emoji_dir"]).resolve()
         self.cache: dict = {}
 
     def f(self, kind: str, size: int):
-        return self.cache.setdefault((kind, size), ImageFont.truetype(self.text if kind == "t" else self.emoji, size))
+        return self.cache.setdefault((kind, size), ImageFont.truetype(self.text, size))
 
     def runs(self, s: str):
         s = s.replace("️", "")
         return [("e" if EMOJI.match(p) else "t", p) for p in re.split(f"({EMOJI.pattern})", s) if p]
 
+    def emoji(self, ch: str, size: int) -> Image.Image:
+        """Google's Noto emoji (Apache-2.0) as pictures: the same everywhere, Windows' own font may not leave Windows. A new
+        one is fetched once and kept in the repo."""
+        if (ch, size) not in self.cache:
+            f = self.pics / f"{ord(ch):x}.png"
+            if not f.is_file():
+                f.parent.mkdir(parents=True, exist_ok=True)
+                r = subprocess.run(["curl", "-4", "-s", "-f", "-L", "-m", "30", "-o", str(f), EMOJI_URL.format(ord(ch))])
+                if r.returncode:
+                    sys.exit(f"no picture for the emoji {ch!r} (U+{ord(ch):x})")
+            self.cache[ch, size] = Image.open(f).convert("RGBA").resize((size, size), Image.LANCZOS)
+        return self.cache[ch, size]
+
     def width(self, s: str, size: int) -> float:
-        return sum(self.f(k, size).getlength(p) for k, p in self.runs(s))
+        return sum(self.f(k, size).getlength(p) if k == "t" else size * 1.12 for k, p in self.runs(s))
 
     def draw(self, d: ImageDraw.ImageDraw, xy: tuple[float, float], s: str, size: int, fill: str) -> None:
         x, y = xy
         for k, p in self.runs(s):
-            d.text((x, y + size), p, font=self.f(k, size), fill=fill, anchor="ls", embedded_color=k == "e")
-            x += self.f(k, size).getlength(p)
+            if k == "e":
+                e = self.emoji(p, int(size * 1.02))
+                d._image.paste(e, (int(x + size * 0.05), int(y + size * 0.1)), e) if d._image.mode == "RGB" else \
+                    d._image.alpha_composite(e, (int(x + size * 0.05), int(y + size * 0.1)))
+                x += size * 1.12
+            else:
+                d.text((x, y + size), p, font=self.f(k, size), fill=fill, anchor="ls")
+                x += self.f(k, size).getlength(p)
 
 
 def wrap(pen: Pen, text: str, size: int, limit: float) -> list[str]:
@@ -82,7 +108,7 @@ def image_bubble(pen: Pen, path: Path, b: dict) -> Image.Image:
     w = b["image_w"] * SS
     if path.is_file():
         pic = Image.open(path).convert("RGB")
-        h = int(min(w * 1.1, w * pic.height / pic.width))
+        h = int(min(w * b["image_ratio"], w * pic.height / pic.width))
         pic = ImageOps.fit(pic, (w, h), Image.LANCZOS)
     else:                                              # a stand-in until the real picture is in stories/<name>/images
         h = int(w * 0.8)
@@ -107,7 +133,7 @@ def events(tl: dict) -> list[dict]:
         if ln["image"] and not ln["image_after"]:
             out.append({"t": ln["start"], "chat": ln["chat"], "line": n, "side": ln["side"], "image": ln["image"]})
         # "Son. Pack a bag." stays together; only longer lines are split
-        parts = re.findall(r"[^.!?]+[.!?]+", ln["text"]) if len(ln["text"].split()) > 7 else [ln["text"]]
+        parts = st.bubbles(ln["text"])
         total, t = sum(len(p.split()) for p in parts), ln["start"]
         for k, p in enumerate(parts):
             out.append({"t": round(t, 3), "chat": ln["chat"], "line": n, "side": ln["side"], "text": p.strip(),
@@ -135,6 +161,24 @@ def main() -> None:
     for e in evs:
         e["img"] = image_bubble(pen, folder / "images" / e["image"], b) if "image" in e else text_bubble(pen, e["text"], e["side"], b)
 
+    heads: dict[int, Image.Image] = {}
+
+    def head(chat: int, w: int, hh: int) -> Image.Image:
+        """The contact's bar (transparent: the panel paints the background), drawn once per chat."""
+        if chat not in heads:
+            img = Image.new("RGBA", (w, hh))
+            d, name, cy, av = ImageDraw.Draw(img), tl["chats"][chat], hh // 2, 42 * SS
+            color = AVATARS[sum(map(ord, EMOJI.sub("", name).strip("\ufe0f "))) % len(AVATARS)]
+            d.ellipse((34 * SS, cy - av, 34 * SS + 2 * av, cy + av), fill=color)
+            d.text((34 * SS + av, cy), name[0].upper(), font=pen.f("t", 46 * SS), fill="white", anchor="mm")
+            pen.draw(d, (144 * SS, cy - 48 * SS), name, 43 * SS, "white")
+            d.ellipse((146 * SS, cy + 17 * SS, 160 * SS, cy + 31 * SS), fill="#4BD37B")
+            pen.draw(d, (170 * SS, cy + 6 * SS), "online", 28 * SS, "#A4A7B0")
+            for i in range(3):
+                d.ellipse((w - 52 * SS, cy - 22 * SS + i * 18 * SS, w - 43 * SS, cy - 13 * SS + i * 18 * SS), fill="#A4A7B0")
+            heads[chat] = img
+        return heads[chat]
+
     def panel(chat: int, shown: list[dict], pop: float) -> Image.Image:
         """The panel with these bubbles; the newest one at `pop` of its size."""
         img = Image.new("RGBA", (cfg["width"] * SS, full_h * SS))
@@ -144,17 +188,7 @@ def main() -> None:
         y1, r, hh = y0 + pn["header_h"] * SS + body, pn["radius"] * SS, pn["header_h"] * SS
         d.rounded_rectangle((x0, y0, x1, y1), r, fill=pn["color"])
         d.rounded_rectangle((x0, y0, x1, y0 + hh), r, fill=pn["header_color"], corners=(True, True, not shown, not shown))
-        name = tl["chats"][chat]
-        cy, av = y0 + hh // 2, 42 * SS
-        color = AVATARS[sum(map(ord, EMOJI.sub("", name).strip("️ "))) % len(AVATARS)]
-        d.ellipse((x0 + 34 * SS, cy - av, x0 + 34 * SS + 2 * av, cy + av), fill=color)
-        s = 46 * SS
-        d.text((x0 + 34 * SS + av, cy), name[0].upper(), font=pen.f("t", s), fill="white", anchor="mm")
-        pen.draw(d, (x0 + 144 * SS, cy - 48 * SS), name, 43 * SS, "white")
-        d.ellipse((x0 + 146 * SS, cy + 17 * SS, x0 + 160 * SS, cy + 31 * SS), fill="#4BD37B")
-        pen.draw(d, (x0 + 170 * SS, cy + 6 * SS), "online", 28 * SS, "#A4A7B0")
-        for i in range(3):
-            d.ellipse((x1 - 52 * SS, cy - 22 * SS + i * 18 * SS, x1 - 43 * SS, cy - 13 * SS + i * 18 * SS), fill="#A4A7B0")
+        img.alpha_composite(head(chat, x1 - x0, hh), (x0, y0))
         y = y0 + hh + pn["pad"] * SS
         for i, e in enumerate(shown):
             im = e["img"]
@@ -169,6 +203,7 @@ def main() -> None:
         return img.resize((cfg["width"], full_h), Image.LANCZOS)
 
     frames: list[tuple[str, float]] = []      # (file, seconds on screen)
+    jobs: list[tuple[str, tuple, tuple]] = []  # (file, panel(...) arguments, offset): drawn side by side at the end
     shown: list[dict] = []
     n = 0
     end = tl["seconds"]
@@ -184,6 +219,10 @@ def main() -> None:
             same = [x for x in shown if x["line"] == e["line"]]          # a picture stays until its whole line is said
             fits = sum(x["img"].height + b["gap"] * SS for x in same) + e["img"].height + 2 * pn["pad"] * SS <= pn["max_body"] * SS
             shown = same if len(same) > len(last) and fits else last
+            # the two kept bubbles may hold a picture and still be too tall (2026-12-23: in every Short so far the line
+            # after a picture was cut off at the panel's bottom edge): the oldest go until the new one fits
+            while shown and sum(x["img"].height + b["gap"] * SS for x in shown + [e]) + 2 * pn["pad"] * SS > pn["max_body"] * SS:
+                shown = shown[1:]
         shown.append(e)
         until = evs[i + 1]["t"] if i + 1 < len(evs) else end
         start = 0.0 if i == first_line - 1 else e["t"]
@@ -192,12 +231,35 @@ def main() -> None:
         for pop in steps:
             if left <= 2 / cfg["fps"]:
                 break
-            panel(e["chat"], shown, pop).save(out / f"{n:04d}.png", compress_level=1)
+            jobs.append((f"{n:04d}.png", (e["chat"], list(shown), pop), (0, 0)))
             frames.append((f"{n:04d}.png", 1 / cfg["fps"]))
             n, left = n + 1, left - 1 / cfg["fps"]
-        panel(e["chat"], shown, 1.0).save(out / f"{n:04d}.png", compress_level=1)
-        frames.append((f"{n:04d}.png", max(left, 1 / cfg["fps"])))
+        full = (e["chat"], list(shown), 1.0)
+        jobs.append((f"{n:04d}.png", full, (0, 0)))
+        rest, hit_at = f"{n:04d}.png", (e.get("end") or 0) + 0.05 - (until - left)
         n += 1
+        shake = cfg["shake"] if e.get("boom") else []
+        if shake and hit_at > 0.05 and left - hit_at > len(shake) * 2 / cfg["fps"]:      # the shake lands with the boom
+            frames.append((rest, hit_at))
+            left -= hit_at
+            for dx, dy in shake:
+                jobs.append((f"{n:04d}.png", full, (dx, dy)))
+                frames.append((f"{n:04d}.png", 2 / cfg["fps"]))
+                n, left = n + 1, left - 2 / cfg["fps"]
+        frames.append((rest, max(left, 1 / cfg["fps"])))
+    for c in range(len(tl["chats"])):
+        head(c, pn["w"] * SS, pn["header_h"] * SS)
+
+    def draw(job) -> None:
+        name, args, (dx, dy) = job
+        img = panel(*args)
+        if dx or dy:
+            moved = Image.new("RGBA", img.size)
+            moved.paste(img, (dx, dy))
+            img = moved
+        img.save(out / name, compress_level=1)
+    with ThreadPoolExecutor(8) as pool:
+        list(pool.map(draw, jobs))
     lines = ["ffconcat version 1.0"] + [x for f, s in frames for x in (f"file {f}", f"duration {s:.5f}")] + [f"file {frames[-1][0]}"]
     (out / "chat.ffconcat").write_text("\n".join(lines) + "\n", encoding="utf-8")
     switches = [e["t"] for a, e in zip(evs, evs[1:]) if a["chat"] != e["chat"]]

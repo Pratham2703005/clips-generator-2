@@ -1,0 +1,10 @@
+[jar]
+shows = "A shiny silver lidded jar on a wooden kitchen shelf between a burning white candle and a small framed photo turned partly away, spice jars below it"
+snap = "indoor"
+proof = "In the silver jar"
+
+[pot]
+shows = "A big empty soup pot scraped clean on a dinner table with eight empty bowls around it, a silver jar lying on its side next to the ladle"
+snap = "indoor"
+proof = "FOUR bowls"
+same = "jar"

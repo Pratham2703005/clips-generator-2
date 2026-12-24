@@ -1,0 +1,10 @@
+[dragon]
+shows = "A big standard poodle on a grooming table with its fur dyed bright green and shaped into dragon spikes down its back, golden toenails, looking very proud"
+snap = "indoor"
+proof = "Now he's a DRAGON"
+
+[cup]
+shows = "A big standard poodle with bright green fur shaped into dragon spikes sitting beside a giant golden cup and a blue ribbon on a red carpet"
+snap = "day"
+proof = "Best in show"
+same = "dragon"

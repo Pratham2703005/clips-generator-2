@@ -1,0 +1,24 @@
+{
+ "cupcakes.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "Hundreds of pink frosted cupcakes covering every surface of a tiny kitchen, one of them with a single bite taken out. Casual unedited smartphone camera photo, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, warm household lamp light, a little underexposed, lived-in clutter around. No people, no text, no logos.",
+  "seed": 487003793,
+  "same": ""
+ },
+ "costume.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "A giant ridiculous pink cupcake costume with a cherry hat hanging on a hook next to the back door of a bakery, a broom beside it. Casual unedited smartphone camera photo, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, plain daylight, no filter, everything in focus as with a phone's small lens. No people, no text, no logos.",
+  "seed": 1145113194,
+  "same": ""
+ }
+}

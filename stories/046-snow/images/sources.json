@@ -1,0 +1,24 @@
+{
+ "spoon.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "A hand in a wool glove holding up one small metal soup spoon with a little snow on it, behind it an open front door completely blocked by a solid wall of snow. Casual unedited smartphone camera photo, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, plain daylight, no filter, everything in focus as with a phone's small lens. No faces, no text, no logos.",
+  "seed": 255315669,
+  "same": ""
+ },
+ "buried.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "An enormous smooth mountain of white snow in a suburban street under a blue sky, only the ridge of a roof and one brick chimney sticking out of its very top, everything below the roof hidden under the snow, the cleared street in front. Casual unedited smartphone camera photo, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, plain daylight, no filter, everything in focus as with a phone's small lens. No people, no text, no logos.",
+  "seed": 1793121363,
+  "same": ""
+ }
+}

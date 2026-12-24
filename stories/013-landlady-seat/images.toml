@@ -1,0 +1,10 @@
+[pillow]
+shows = "An enormous fluffy purple velvet pillow with gold tassels buckled into a first class airplane window seat"
+snap = "car"
+proof = "very nice pillow"
+
+[runway]
+shows = "An enormous fluffy purple velvet pillow with gold tassels sitting on an airport luggage cart on the runway, seen through an oval airplane window"
+snap = "day"
+proof = "Look out the window"
+same = "pillow"

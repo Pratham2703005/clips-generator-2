@@ -1,0 +1,9 @@
+[room]
+shows = "A dim pirate themed escape room with a treasure chest, a plastic skeleton in a captain's hat holding a sword, ropes and candles, a small camera on the ceiling"
+snap = "indoor"
+proof = "Pirate Escape Room"
+
+[water]
+shows = "A plastic skeleton in a captain's hat standing in ankle-deep water in a dark wooden room, a red lipstick floating by"
+snap = "flash"
+proof = "WHAT WATER"

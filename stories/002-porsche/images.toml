@@ -1,0 +1,10 @@
+[car]
+shows = "A glossy red vintage convertible sports car parked in a suburban driveway, seen from the front corner, a car key held up in a hand in the foreground"
+snap = "day"
+proof = "I gave her the keys to my dad's CONVERTIBLE"
+
+[pool]
+shows = "This exact red vintage convertible has crashed into a backyard swimming pool and sunk: the hood, headlights and front wheels are completely under the blue water, the water reaches the steering wheel and floods the seats, only the windshield frame and the raised trunk with the rear bumper stick out, bubbles and splashes, a pool float beside it, a wooden fence behind"
+snap = "day"
+proof = "THAT'S IN THE POOL"
+same = "car"

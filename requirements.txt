@@ -1,0 +1,4 @@
+# Python 3.12. Also needed: FFmpeg with rubberband and libx264. Pictures (tools/image-maker) are made on the PC, not in the cloud.
+faster-whisper>=1.2   # finds each line in a take, and listens to the finished track (the "small" model, ~460 MB, downloads once)
+numpy
+pillow

@@ -44,4 +44,5 @@ def ask(question: str, files: list[Path]) -> str:
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")          # the answer may hold any character; a Windows console is cp1252 (2026-12-23)
     print(ask(sys.argv[1], [Path(p) for p in sys.argv[2:]]))

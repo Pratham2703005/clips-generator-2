@@ -1,0 +1,24 @@
+{
+ "ballroom.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "A shiny solid gold toilet standing in the middle of a huge empty white marble ballroom under a big golden chandelier, crushed tomato plants and mud outside the tall window behind it. Casual smartphone photo sent in a chat, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, plain daylight, no filter, everything in focus as with a phone's small lens. No faces, no text, no logos.",
+  "seed": 130518909,
+  "same": ""
+ },
+ "fence.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "A rough wooden farm fence running straight through the middle of an empty luxurious marble ballroom under a crystal chandelier, tomato plants growing in brown soil on the left side of it. Casual smartphone photo sent in a chat, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, warm household lamp light, a little underexposed, lived-in clutter around. No faces, no text, no logos.",
+  "seed": 1098189362,
+  "same": ""
+ }
+}

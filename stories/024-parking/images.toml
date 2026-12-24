@@ -1,0 +1,10 @@
+[spot]
+shows = "A shiny white small car parked crooked right across the blue painted wheelchair symbol of a disabled parking space in front of an apartment building"
+snap = "day"
+proof = "MOVE my car"
+
+[roof]
+shows = "A shiny white small car sitting on the flat roof edge of a tall brick apartment building, a yellow construction crane next to it, seen from the street below"
+snap = "day"
+proof = "ON THE ROOF"
+same = "spot"

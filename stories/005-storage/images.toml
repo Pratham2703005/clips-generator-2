@@ -1,0 +1,14 @@
+[unit]
+shows = "An open self-storage unit with a rolled-up metal door, crammed with dusty cardboard boxes, old bowling trophies, a bowling bag and a broken lamp, dim concrete corridor"
+snap = "flash"
+proof = "your pathetic little storage unit"
+
+[diamonds]
+shows = "A sparkling diamond necklace in an open old velvet jewelry box, held in one hand over a messy kitchen table"
+snap = "indoor"
+proof = "your grandma's diamonds"
+
+[duke]
+shows = "A happy golden retriever sitting in the passenger seat of an old pickup truck, seat belt on, tongue out, looking at the camera"
+snap = "car"
+proof = "My best friend"

@@ -1,0 +1,24 @@
+{
+ "car.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "A glossy red vintage convertible sports car parked in a suburban driveway, seen from the front corner, a car key held up in a hand in the foreground. Casual smartphone photo sent in a chat, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, plain daylight, no filter, everything in focus as with a phone's small lens. No faces, no text, no logos.",
+  "seed": 1415436170,
+  "same": ""
+ },
+ "pool.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "This exact red vintage convertible has crashed into a backyard swimming pool and sunk: the hood, headlights and front wheels are completely under the blue water, the water reaches the steering wheel and floods the seats, only the windshield frame and the raised trunk with the rear bumper stick out, bubbles and splashes, a pool float beside it, a wooden fence behind. Casual smartphone photo sent in a chat, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, plain daylight, no filter, everything in focus as with a phone's small lens. No people, no text, no logos.",
+  "seed": 1584919586,
+  "same": "car"
+ }
+}

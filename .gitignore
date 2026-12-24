@@ -1,9 +1,11 @@
 .env
 __pycache__/
 .pytest_cache/
-# footage is too big for git (kept in a release, like video-generator's `backgrounds`)
+# footage: too big for git. The ready clips live in the GitHub release `backgrounds`, the raw videos only on this PC
 public/bg-parkour/raw/
-public/bg-parkour/cuts/
-content/*/*.mp4
-content/*/*.wav
+public/bg-parkour/clips/
+# finished videos and everything a run makes on the way
+reels/
 work/
+# the picture model
+models/

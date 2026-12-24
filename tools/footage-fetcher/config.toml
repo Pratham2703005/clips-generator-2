@@ -16,3 +16,18 @@ url = "https://www.youtube.com/channel/UCjzqmjzrdHwIuTWHFor07yA/videos"
 max_height = 1440
 # not parkour-POV material: a tutorial, talking vlogs
 skip = ["TCFtzf8dJpk", "2W7MczAhkh8", "8IGjjWTOKbQ", "kONZZ6kjsR8"]
+
+# Single videos by the riders themselves (2026-12-23): city downhill and freeride POV, sky and speed instead of floors. Only from
+# the person who filmed it: a compilation channel's Creative Commons label is worth nothing.
+[[videos]]
+max_height = 1440
+ids = ["AJRhoq23B0w", "ivp7uJlMQ8c", "yNF9-Hht2GE", "Gzbpylt-wiA"]
+
+# Roller coasters from the front seat, filmed by the channel itself ("Non-Copyright", 4K 60 fps): one long rush, nobody in the frame.
+[[videos]]
+max_height = 1440
+ids = ["HzIdT4n9d6s", "WzURxC8YSm8", "8hXVDuXIDgI", "aReEh5do6PM", "SRAOQrBjP2Q", "U9HW31HE9Tg", "zlTNduvEio4", "5fUY2BqkTR4", "R5TBVoUNsoQ",
+       "VVjcVPUR6Ro", "t2GpZZRELEg", "vKRcG0DN5nY", "H3Ofl81GE8Q", "cWNrsPcHSiI", "dZHqRTOEgSA", "LyX6zpVSiUc",
+       # 2026-12-24: open air, front row, the track ahead
+       "O2De0rVG4x4", "RXIZu2y1h2Q", "TAcT-sjTOCU", "UGRRwBJVmN8", "_X7QGQwIxtA", "icYxoohJ7hU", "mNdW-zynEM8", "q3g7jsk3BSw", "v7yOAuPm8gs",
+       "wgNc2MVz9NY", "99gaZmiL4hE", "JnDE5SRqCD0", "mI32quVQaPY", "jDvCrHK7Tpo", "E214fMsFUAg", "CjAh7btawTo", "lo2gAJAvxPg", "6knj0omzA7Y"]

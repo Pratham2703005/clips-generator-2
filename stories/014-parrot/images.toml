@@ -1,0 +1,9 @@
+[parrot]
+shows = "A big green parrot with a yellow head standing proudly on top of an open chest freezer full of frozen peas and rolls of cash"
+snap = "indoor"
+proof = "Hide the money in the freezer"
+
+[cracker]
+shows = "One single square cracker on a small white plate alone on a large empty house porch, a green feather next to it"
+snap = "day"
+proof = "It's... one cracker"

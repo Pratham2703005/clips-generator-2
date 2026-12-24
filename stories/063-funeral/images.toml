@@ -1,0 +1,9 @@
+[coffin]
+shows = "A shiny closed wooden coffin with golden handles covered in white flowers in a chapel, a straw and a bag of chips half hidden under the flowers next to it"
+snap = "indoor"
+proof = "very exact doctor"
+
+[digger]
+shows = "A yellow excavator next to a fresh pile of soil on a green cemetery hill, an old guitar leaning against a tree"
+snap = "day"
+proof = "That's the digger"

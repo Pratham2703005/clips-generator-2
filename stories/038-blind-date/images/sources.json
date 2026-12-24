@@ -1,0 +1,24 @@
+{
+ "button.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "Close-up of one tiny round brown coat button lying alone in the middle of an empty shiny silver tip tray on a white tablecloth, a candle and an empty bread basket with crumbs behind it. Casual smartphone photo sent in a chat, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, warm household lamp light, a little underexposed, lived-in clutter around. No people, no text, no logos.",
+  "seed": 1936331845,
+  "same": ""
+ },
+ "umbrella.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "A big yellow umbrella leaning at a rainy restaurant window next to a long wet beige coat on a hook, warm light inside. Casual smartphone photo sent in a chat, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, taken at night under street lamps, grainy, slightly soft. No people, no text, no logos.",
+  "seed": 580998829,
+  "same": ""
+ }
+}

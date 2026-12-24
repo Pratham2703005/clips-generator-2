@@ -1,9 +1,12 @@
 # chat-renderer: our own chat design (not a copy of any real messaging app). Pixels are in the 1080x1920 frame.
 width = 1080
 fps = 60
-# First one found is used. The Windows ones are for local tests only; put a free-licence font in public/fonts for the cloud.
+# How the panel jumps when a [boom] lands: offsets in pixels, two frames each.
+shake = [[0, 14], [-9, -8], [7, 5], [-4, -3], [2, 1]]
+# First one found is used. text.ttf is Inter SemiBold (SIL Open Font License); the Windows one is only a fallback.
 text_fonts = ["../../public/fonts/text.ttf", "C:/Windows/Fonts/seguisb.ttf"]
-emoji_fonts = ["../../public/fonts/emoji.ttf", "C:/Windows/Fonts/seguiemj.ttf"]
+# Noto emoji pictures (Apache-2.0), fetched once per emoji.
+emoji_dir = "../../public/fonts/emoji"
 
 [panel]
 x = 64
@@ -12,20 +15,22 @@ w = 952
 header_h = 128
 radius = 44
 # Messages that no longer fit in this height start a fresh page.
-max_body = 830
+max_body = 960
 pad = 30
 color = "#0B0B0DF5"
 header_color = "#1D1E22FF"
 
 [bubble]
-font_size = 43
+font_size = 47
 line_gap = 10
 pad_x = 28
 pad_y = 18
 gap = 13
 radius = 34
-max_w = 690
-image_w = 540
+max_w = 730
+image_w = 640
+# Tallest picture, as a share of its width (phone snaps are portrait).
+image_ratio = 1.05
 # Bubbles carried over when a page is full.
 keep = 2
 me_color = "#1F7DFF"

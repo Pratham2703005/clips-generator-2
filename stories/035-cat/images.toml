@@ -1,0 +1,10 @@
+[raccoon]
+shows = "A fat raccoon sitting on a velvet armchair wearing a pink silk bow around its neck, holding a chicken leg in its little hands"
+snap = "indoor"
+proof = "Yours does"
+
+[jewels]
+shows = "A fat raccoon with a pink silk bow standing in an open safe, wearing several diamond necklaces around its neck"
+snap = "flash"
+proof = "She's wearing them"
+same = "raccoon"

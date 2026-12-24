@@ -1,0 +1,10 @@
+[truck]
+shows = "Close view of a huge spotless white pickup truck indoors in a bright car showroom, big clumps of brown mud and boot prints on the shiny floor right in front of its wheels"
+snap = "day"
+proof = "the white truck"
+
+[convoy]
+shows = "A long line of identical white pickup trucks on a small town street, two pink pigs looking out of the open window of the first one"
+snap = "day"
+proof = "FORTY TRUCKS"
+same = "truck"

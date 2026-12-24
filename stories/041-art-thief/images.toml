@@ -1,0 +1,10 @@
+[painting]
+shows = "A messy big blue abstract painting with footprints of bare feet, glitter and pink blobs in an expensive golden frame on a museum wall next to a bathroom door"
+snap = "indoor"
+proof = "The big blue one by the bathroom"
+
+[heli]
+shows = "A helicopter with a bright searchlight over a dark street, a messy big blue glitter painting in a golden frame leaning on a small dirty van"
+snap = "night"
+proof = "They sent a HELICOPTER"
+same = "painting"

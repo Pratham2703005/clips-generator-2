@@ -1,0 +1,24 @@
+{
+ "ticket.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "Close-up of a hand holding up a crumpled pink lottery ticket with rows of small numbered circles, coffee stains on it, a whole yellow banana peel hanging over its corner, an open garbage bin behind. Casual smartphone photo sent in a chat, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, taken at night with the phone's harsh direct flash, dark background, hard shadows. No faces, no text, no logos.",
+  "seed": 129632958,
+  "same": ""
+ },
+ "gate.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "A gigantic black iron mansion gate with gold tips closed in front of a long driveway, seen through a car windshield, an open suitcase on the hood. Casual smartphone photo sent in a chat, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, plain daylight, no filter, everything in focus as with a phone's small lens. No people, no text, no logos.",
+  "seed": 1543306326,
+  "same": ""
+ }
+}

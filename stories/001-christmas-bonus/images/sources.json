@@ -1,0 +1,24 @@
+{
+ "jet.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "A shiny white private jet with a giant red ribbon bow around its nose on a snowy airfield, seen through an office window with fairy lights. Casual smartphone photo sent in a chat, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, plain daylight, no filter, everything in focus as with a phone's small lens. No people, no text, no logos.",
+  "seed": 1977933686,
+  "same": ""
+ },
+ "gift.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "A tiny badly wrapped present with a broken half of a red and white candy cane on top, lying alone on a snowy empty runway. Casual smartphone photo sent in a chat, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, taken at night under street lamps, grainy, slightly soft. No people, no text, no logos.",
+  "seed": 219758628,
+  "same": ""
+ }
+}
