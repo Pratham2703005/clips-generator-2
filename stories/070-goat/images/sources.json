@@ -1,0 +1,24 @@
+{
+ "goat.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "A scruffy white goat with crooked horns standing behind a wooden fence chewing on an old sneaker, torn garbage bags around it. Casual unedited amateur snapshot, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, plain daylight, no filter, everything in focus as with a small lens. No people, no text, no logos.",
+  "seed": 1246712582,
+  "same": ""
+ },
+ "bucket.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "A metal bucket, yellow rubber gloves and a clothespin on a wooden stool in a muddy farm yard, a torn piece of red ribbon on the ground. Casual unedited amateur snapshot, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, plain daylight, no filter, everything in focus as with a small lens. No people, no text, no logos.",
+  "seed": 15588577,
+  "same": ""
+ }
+}

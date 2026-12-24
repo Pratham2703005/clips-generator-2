@@ -1,4 +1,7 @@
 # The daily post: which story, where it goes, what the mail says. Secrets come from the environment (GitHub) or the repo's .env.
+# Where it is posted. Add "instagram" once IG_ACCESS_TOKEN and IG_USER_ID are secrets of the repo (authorize_instagram.py --github).
+platforms = ["youtube"]
+
 [log]
 posts = "../../content/posts.json"      # one entry per day: story, Instagram and YouTube ids. In git: a day is never posted twice
 stats = "../../content/stats.json"      # one entry per report: followers and every reel's numbers
@@ -19,7 +22,7 @@ poll_minutes = 15
 release = "uploads"
 
 [youtube]
-channel_id = ""              # fill in once: authorize_youtube.py and the upload then refuse every other channel
+channel_id = "UCvesRX5dByG9H3pUgypf9uA"              # the upload refuses every other channel
 category_id = "24"           # Entertainment
 privacy = "public"
 tags = ["text story", "text message story", "funny texts", "texting story", "karma", "revenge story", "storytime", "shorts"]

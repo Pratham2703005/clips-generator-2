@@ -34,6 +34,11 @@ def config() -> dict:
     return tomllib.loads((HERE / "config.toml").read_text(encoding="utf-8"))
 
 
+def platforms() -> list[str]:
+    """Where the Shorts go: "instagram", "youtube" (user, 2026-12-24: only YouTube for now)."""
+    return config()["platforms"]
+
+
 def env(name: str) -> str:
     """A secret: from the environment, else from the repo's .env. "" when it is nowhere."""
     if os.environ.get(name, "").strip():

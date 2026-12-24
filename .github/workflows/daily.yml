@@ -122,12 +122,12 @@ jobs:
 
       - name: Instagram
         id: instagram
-        if: always() && steps.make.outcome == 'success'
+        if: always() && steps.make.outcome == 'success' && steps.queue.outputs.instagram == 'yes'
         run: python tools/daily/instagram.py "${{ steps.queue.outputs.story }}" ${{ inputs.publish == false && '--dry-run' || '' }} 2>&1 | tee work/log/instagram.txt
 
       - name: YouTube
         id: youtube
-        if: always() && steps.make.outcome == 'success'
+        if: always() && steps.make.outcome == 'success' && steps.queue.outputs.youtube == 'yes'
         run: python tools/daily/youtube.py "${{ steps.queue.outputs.story }}" ${{ inputs.publish == false && '--dry-run' || '' }} 2>&1 | tee work/log/youtube.txt
 
       - name: Save the posts log        # right after posting: this is what stops a second post

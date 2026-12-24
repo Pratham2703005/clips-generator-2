@@ -1,0 +1,24 @@
+{
+ "room.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "A dim pirate themed escape room with a treasure chest, a plastic skeleton in a captain's hat holding a sword, ropes and candles, a small camera on the ceiling. Casual unedited smartphone camera photo, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, warm household lamp light, a little underexposed, lived-in clutter around. No people, no text, no logos.",
+  "seed": 156418088,
+  "same": ""
+ },
+ "water.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "A plastic skeleton in a captain's hat standing in ankle-deep water in a dark wooden room, a red lipstick floating by. Casual unedited amateur snapshot, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, taken at night with a harsh direct flash, dark background, hard shadows. No people, no text, no logos.",
+  "seed": 1014191898,
+  "same": ""
+ }
+}

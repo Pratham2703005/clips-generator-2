@@ -56,7 +56,7 @@ def test_pictures_refuse_words_faces_and_missing_proof():
     assert make_image.problems("pool", {"shows": "a woman by a pool", "proof": "look at the pool"}, script)
     assert make_image.problems("pool", {"shows": "a car in a pool"}, script)
     assert make_image.problems("pool", {"shows": "a pool, no car", "proof": "look at the pool"}, script)
-    assert "chat" not in make_image.BASE
+    assert not any(w in " ".join([make_image.BASE, *make_image.SNAPS.values()]) for w in ("chat", "phone", "app "))      # they draw buttons
 
 
 def test_background_prefers_a_view():

@@ -1,0 +1,24 @@
+{
+ "coffin.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "A shiny closed wooden coffin with golden handles and white flowers on the lid in an empty chapel, a red striped plastic drinking straw poking out through the gap under the lid, an open bag of potato chips on the floor next to it. Casual unedited amateur snapshot, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, warm household lamp light, a little underexposed, lived-in clutter around. No faces, no text, no logos.",
+  "seed": 155942915,
+  "same": ""
+ },
+ "digger.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "A yellow excavator next to a fresh pile of soil on a green cemetery hill, an old guitar leaning against a tree. Casual unedited smartphone camera photo, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, plain daylight, no filter, everything in focus as with a phone's small lens. No people, no text, no logos.",
+  "seed": 1350693411,
+  "same": ""
+ }
+}

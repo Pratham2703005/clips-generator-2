@@ -127,17 +127,21 @@ def table(rows: list[list[str]], head: list[str] | None = None) -> str:
     return out + "</table>"
 
 
-def bars(rows: list[tuple[str, int, int]]) -> str:
-    """One reel per row, Instagram and YouTube views as two bars."""
-    most = max([max(a, b) for _, a, b in rows] + [1])
+NAMES = {"instagram": "Instagram", "youtube": "YouTube"}
+COLORS = {"instagram": IG_COLOR, "youtube": YT_COLOR}
+
+
+def bars(rows: list[tuple[str, dict[str, int]]]) -> str:
+    """One reel per row, a bar for each platform's views."""
+    most = max([v for _, x in rows for v in x.values()] + [1])
 
     def bar(v: int, color: str) -> str:
         w = max(1, round(70 * v / most))
         return (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td width="{w}%" style="background:{color};height:10px;border-radius:3px;font-size:1px">&nbsp;</td>'
                 f'<td style="font-size:12px;color:{INK};padding-left:6px;line-height:14px">{n(v)}</td></tr></table>')
-    out = f'<div style="font-size:12px;margin-bottom:6px"><b style="color:{IG_COLOR}">Instagram</b> &nbsp; <b style="color:{YT_COLOR}">YouTube</b></div>'
-    for label, a, b in rows:
-        out += f'<div style="font-size:13px;margin:8px 0 2px">{esc(label)}</div>{bar(a, IG_COLOR)}<div style="height:2px"></div>{bar(b, YT_COLOR)}'
+    out = '<div style="font-size:12px;margin-bottom:6px">' + " &nbsp; ".join(f'<b style="color:{COLORS[p]}">{NAMES[p]}</b>' for p in rows[0][1]) + "</div>"
+    for label, x in rows:
+        out += f'<div style="font-size:13px;margin:8px 0 2px">{esc(label)}</div>' + '<div style="height:2px"></div>'.join(bar(v, COLORS[p]) for p, v in x.items())
     return out
 
 
@@ -161,14 +165,14 @@ def build(posts: list[dict], stats: list[dict], new: dict, story: str, outcome: 
     today, old, older = c.today(), before(stats, at, 24), before(stats, at, 48)
     row = next((p for p in posts if p["day"] == today), {})
     failed = [s for s in ("make", "instagram", "youtube") if outcome.get(s) in ("failure", "cancelled")]
-    cards = []
+    cards, names = [], {p: NAMES[p] for p in NAMES if p in c.platforms()}
 
     def state(step: str, key: str) -> str:
         if row.get(f"{key}_url") or row.get(f"{key}_id"):
             return f'<a href="{esc(row.get(f"{key}_url", ""))}" style="color:{GREEN};font-weight:700;text-decoration:none">Posted</a>'
         return f'<b style="color:{RED}">{"Failed" if step in failed or "make" in failed else "Not posted"}</b>'
     if story:
-        rows = [["Instagram", state("instagram", "instagram")], ["YouTube", state("youtube", "youtube")]]
+        rows = [[NAMES[p], state(p, p)] for p in names]
         if row.get("instagram_story_error"):
             rows.append(["Instagram story", f'<b style="color:{RED}">Failed</b>'])
         cards.append(card("Today", f'<div style="font-size:18px;font-weight:700;margin-bottom:8px">{esc(title_of(story))}</div>' + table(rows)))
@@ -180,7 +184,6 @@ def build(posts: list[dict], stats: list[dict], new: dict, story: str, outcome: 
     for name, e in errors.items():
         cards.append(card(f"{name} gave no numbers", f'<div style="font-size:13px;color:{RED};word-break:break-word">{esc(e)}</div>'))
 
-    names = {"instagram": "Instagram", "youtube": "YouTube"}
     rows = []
     for p, name in names.items():
         if not new.get(p):
@@ -209,17 +212,17 @@ def build(posts: list[dict], stats: list[dict], new: dict, story: str, outcome: 
                 lines.append(cells)
         if lines:
             cards.append(card("Yesterday's reel, vs the one before", f'<div style="font-size:15px;font-weight:700;margin-bottom:6px">{esc(title_of(y["story"]))}</div>'
-                              + table(lines, ["", "Instagram", "YouTube"])))
+                              + table(lines, ["", *names.values()])))
         k = c.config()["report"]["reels"]
-        chart = [(f"{date.fromisoformat(p['day']):%d %b}  {title_of(p['story'])}", get(new, p, "instagram").get("views") or 0,
-                  get(new, p, "youtube").get("views") or 0) for p in past[-k:]]
-        if any(a or b for _, a, b in chart):
+        chart = [(f"{date.fromisoformat(p['day']):%d %b}  {title_of(p['story'])}", {x: get(new, p, x).get("views") or 0 for x in names})
+                 for p in past[-k:]]
+        if any(v for _, x in chart for v in x.values()):
             cards.append(card(f"Views of the last {len(chart)} reels" if len(chart) > 1 else "Views", bars(chart[::-1])))
         best = sorted(past, key=lambda p: -sum(get(new, p, x).get("views") or 0 for x in names))[:3]
         rows = [[esc(title_of(p["story"])), f"<b>{n(sum(get(new, p, x).get('views') or 0 for x in names))}</b>"] for p in best
                 if sum(get(new, p, x).get("views") or 0 for x in names)]
         if len(past) > 3 and rows:
-            cards.append(card("Best so far, both platforms", table(rows, ["", "Views"])))
+            cards.append(card("Best so far", table(rows, ["", "Views"])))
     if left:
         cards.append(card("Stories ready", table([["Left", f"<b>{len(left)}</b>"], ["Last one on", f"<b>{date.fromisoformat(left[-1][0]):%d %b}</b>"]])))
     subject = f"{'FAILED: ' if failed else ''}{title_of(story) if story else 'No story left'} ({date.fromisoformat(today):%d %b})"
@@ -233,12 +236,14 @@ def main() -> None:
     dry, at = "--dry-run" in sys.argv, datetime.now(timezone.utc)
     posts, stats, new, errors = c.read("posts"), c.read("stats"), {"at": at.isoformat(timespec="seconds")}, {}
     for name, need, fetch in (("instagram", "IG_ACCESS_TOKEN", instagram_now), ("youtube", "YT_REFRESH_TOKEN", youtube_now)):
+        if name not in c.platforms():
+            continue
         try:
             if not c.env(need):
                 raise c.ApiError(f"{need} is not set")
             new[name] = fetch(posts)
         except Exception as e:  # noqa: BLE001 - the mail goes out whatever one platform answers
-            errors[{"instagram": "Instagram", "youtube": "YouTube"}[name]] = c.scrub(str(e))[:300]
+            errors[NAMES[name]] = c.scrub(str(e))[:300]
     outcome = {s: os.environ.get(f"OUT_{s.upper()}", "") for s in ("make", "instagram", "youtube")}
     story = os.environ.get("STORY", "") or c.posted(c.today()).get("story", "")
     left = [x for x in story_queue.plan(c.today(), story_queue.stories(c.ROOT), posts) if x[0] > c.today()]

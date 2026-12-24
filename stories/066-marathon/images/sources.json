@@ -1,0 +1,24 @@
+{
+ "medal.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "A gold medal on a ribbon hanging from a hand holding a takeaway coffee cup, two feet in spotless blue flip-flops on the asphalt below. Casual unedited amateur snapshot, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, plain daylight, no filter, everything in focus as with a small lens. No faces, no text, no logos.",
+  "seed": 165972734,
+  "same": ""
+ },
+ "road.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "An endless straight empty country road leading into dark storm clouds and rain, one blue flip-flop lying on the white line. Casual unedited amateur snapshot, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, plain daylight, no filter, everything in focus as with a small lens. No people, no text, no logos.",
+  "seed": 1976704648,
+  "same": ""
+ }
+}

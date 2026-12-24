@@ -39,7 +39,7 @@ def choose(day: str, every: list[tuple[str, str]], posts: list[dict]) -> str:
 
 
 def done(row: dict) -> bool:
-    return bool(row.get("instagram_id") and row.get("youtube_id"))
+    return all(row.get(f"{p}_id") for p in c.platforms())
 
 
 def plan(day: str, every: list[tuple[str, str]], posts: list[dict]) -> list[tuple[str, str]]:
@@ -60,7 +60,8 @@ def main() -> None:
         return
     story = choose(day, every, posts)
     post = bool(story) and ("--force" in sys.argv or not done(c.posted(day)))
-    lines = [f"day={day}", f"story={story}", f"post={'yes' if post else 'no'}"]
+    lines = [f"day={day}", f"story={story}", f"post={'yes' if post else 'no'}",
+             *(f"{p}={'yes' if p in c.platforms() else 'no'}" for p in ("instagram", "youtube"))]
     print("\n".join(lines))
     if not story:
         print("::error::no story left in stories/: write new ones")

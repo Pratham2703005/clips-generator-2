@@ -39,6 +39,8 @@ def desk(tmp_path, monkeypatch):
     monkeypatch.setattr(ig, "cover_ms", lambda story: 5000)
     monkeypatch.setattr(ig.time, "sleep", lambda s: None)
     monkeypatch.setattr(sys, "argv", ["x", ROOMMATE])
+    monkeypatch.setattr(c, "platforms", lambda: ["instagram", "youtube"])
+    monkeypatch.setitem(yt.CFG, "channel_id", "")
     return tmp_path
 
 
@@ -53,7 +55,8 @@ def test_a_missed_date_comes_last_and_the_queue_ends():
     assert q.choose("2027-01-01", EVERY, [{"day": "x", "story": n} for n, _ in EVERY]) == ""
 
 
-def test_a_half_posted_day_keeps_its_story():
+def test_a_half_posted_day_keeps_its_story(monkeypatch):
+    monkeypatch.setattr(c, "platforms", lambda: ["instagram", "youtube"])
     row = {"day": "2026-12-24", "story": "001-a", "instagram_id": "1"}
     assert q.choose("2026-12-24", EVERY, [row]) == "001-a" and not q.done(row)
     assert q.done({**row, "youtube_id": "2"}) and q.choose("2026-12-26", EVERY, [row]) == "002-b"
@@ -179,6 +182,16 @@ def test_mail_shows_failures_and_growth_without_icons(desk):
                                  {"make": "success", "instagram": "success", "youtube": "failure"}, {}, [("2027-02-28", "x")], at)
     assert subject.startswith("FAILED: ") and "YouTube failed" in page and "+10%" in page and "+200%" in page
     assert not re.search("[\U0001F000-\U0001FAFF☀-➿←-⇿]", subject + page)
+
+
+def test_with_youtube_alone_nothing_waits_for_or_mentions_instagram(desk, monkeypatch):
+    monkeypatch.setattr(c, "platforms", lambda: ["youtube"])
+    at, posts = datetime.now(timezone.utc), [{"day": "2027-01-09", "story": PORSCHE, "youtube_id": "y1"},
+                                             {"day": "2027-01-10", "story": ROOMMATE, "youtube_id": "y2", "youtube_url": "https://y"}]
+    assert q.done(posts[1])
+    new = {"at": at.isoformat(), "youtube": {"followers": 5, "reels": {"y1": {"views": 90, "likes": 3, "comments": 1}}}}
+    subject, page = report.build(posts, [], new, ROOMMATE, {"make": "success", "instagram": "skipped", "youtube": "success"}, {}, [], at)
+    assert "nstagram" not in page and "Posted" in page and ">90<" in page and not subject.startswith("FAILED")
 
 
 def test_first_mail_has_nothing_to_compare(desk):

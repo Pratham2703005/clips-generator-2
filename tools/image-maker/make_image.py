@@ -46,11 +46,11 @@ MODELS = {
     "klein": {"file": "klein.gguf", "vae": "flux2-vae.safetensors", "steps": 4, "title": "FLUX.2 [klein] 4B",
               "url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B"},
 }
-# not "sent in a chat": that drew the buttons and dots of a chat app into the corners (2026-12-24)
-BASE = "Casual unedited smartphone camera photo, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures"
+# not "sent in a chat": that drew a chat app's buttons into the corners, "smartphone camera photo" a camera app's (2026-12-24)
+BASE = "Casual unedited amateur snapshot, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures"
 SNAPS = {
-    "day": "plain daylight, no filter, everything in focus as with a phone's small lens",
-    "flash": "taken at night with the phone's harsh direct flash, dark background, hard shadows",
+    "day": "plain daylight, no filter, everything in focus as with a small lens",
+    "flash": "taken at night with a harsh direct flash, dark background, hard shadows",
     "night": "taken at night under street lamps, grainy, slightly soft",
     "indoor": "warm household lamp light, a little underexposed, lived-in clutter around",
     "car": "taken through a car window or from the driver's seat, daylight",
