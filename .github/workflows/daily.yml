@@ -39,6 +39,8 @@ env:
 
 jobs:
   short:
+    # the timed runs wait for the repo variable LIVE = yes: until the logins are in, only runs started by hand do anything
+    if: github.event_name != 'schedule' || vars.LIVE == 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     defaults:

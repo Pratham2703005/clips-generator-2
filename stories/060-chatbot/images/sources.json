@@ -1,0 +1,13 @@
+{
+ "box.jpg": {
+  "title": "AI-generated photo",
+  "creator": "FLUX.2 [klein] 4B",
+  "license": "Apache-2.0",
+  "license_version": "",
+  "foreign_landing_url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+  "source": "ai",
+  "prompt": "A cardboard box on an office desk with a small potted plant, a thermos of soup and a mug in it, an empty office chair behind. Casual unedited smartphone camera photo, an ordinary real place, imperfect framing, slightly crooked, natural colours, realistic textures, plain daylight, no filter, everything in focus as with a phone's small lens. No people, no text, no logos.",
+  "seed": 455509306,
+  "same": ""
+ }
+}

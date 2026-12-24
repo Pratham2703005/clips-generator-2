@@ -2,6 +2,7 @@
 
   python tools/daily/authorize_youtube.py --client-json C:/Users/<you>/Downloads/client_secret_....json      into .env here
   python tools/daily/authorize_youtube.py --github                 the same, typed in, straight into the repo's GitHub secrets
+  python tools/daily/authorize_youtube.py --github --client-env ../video-generator/.env      with the client from that .env
 
 The client is a "Desktop app" OAuth client from Google Cloud (Google Auth Platform -> Clients). The one video-generator uses
 works here too: the channel is what you pick at sign-in, not the client. Nothing secret is printed.
@@ -62,14 +63,24 @@ def sign_in(client: dict) -> dict:
                                                          "client_secret": client["client_secret"], "redirect_uri": back, "grant_type": "authorization_code"})
 
 
+def client_from_env(file: Path) -> dict:
+    """Only the client: the refresh token in another project's .env belongs to that project's channel."""
+    rows = dict(ln.split("=", 1) for ln in file.read_text(encoding="utf-8").splitlines() if "=" in ln and not ln.lstrip().startswith("#"))
+    rows = {k.strip(): v.strip().strip("'\"") for k, v in rows.items()}
+    return {"client_id": rows.get("YT_CLIENT_ID", ""), "client_secret": rows.get("YT_CLIENT_SECRET", "")}
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--client-json", type=Path)
+    p.add_argument("--client-env", type=Path, help="a .env with YT_CLIENT_ID and YT_CLIENT_SECRET; its other lines are not used")
     p.add_argument("--github", action="store_true", help="save as GitHub secrets of this repo (gh must be signed in), not into .env")
     a = p.parse_args()
     if a.client_json:
         raw = json.loads(a.client_json.read_text(encoding="utf-8"))
         client = raw.get("installed") or raw.get("web") or {}
+    elif a.client_env:
+        client = client_from_env(a.client_env)
     else:
         client = {"client_id": input("Client ID: ").strip(), "client_secret": getpass.getpass("Client secret (hidden): ").strip()}
     if not client.get("client_id") or not client.get("client_secret"):

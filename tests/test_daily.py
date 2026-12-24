@@ -238,3 +238,23 @@ def test_clips_cover_only_good_approved_seconds():
 def test_a_cut_is_found_in_its_clip():
     clips = {"a-2.mp4": ["a", 2, 10], "a-15.mp4": ["a", 15, 20]}
     assert make_bg.clip_of(clips, ("a", 16.5, 19.0)) == ("a-15.mp4", 1.5)
+
+
+def test_the_google_client_of_another_env_comes_without_its_channel(tmp_path):
+    import authorize_youtube
+    (tmp_path / ".env").write_text('# YT_CLIENT_ID=old\nYT_CLIENT_ID="a.b"\nYT_CLIENT_SECRET = s=1\nYT_REFRESH_TOKEN=other\n', encoding="utf-8")
+    assert authorize_youtube.client_from_env(tmp_path / ".env") == {"client_id": "a.b", "client_secret": "s=1"}
+
+
+def test_the_instagram_sign_in_checks_before_it_saves(tmp_path, monkeypatch):
+    import authorize_instagram as a
+    rights = [{"permission": p, "status": "granted"} for p in a.NEEDED]
+    assert a.missing(rights) == [] and a.missing(rights[:2]) == ["instagram_manage_insights"]
+    (tmp_path / ".env").write_text("GEMINI_API_KEY_2=k\nIG_USER_ID=old\n", encoding="utf-8")
+    monkeypatch.setattr(a.c, "ROOT", tmp_path)
+    monkeypatch.setattr(a, "ask", lambda path, token, **f: rights if "permissions" in path else [{"id": "1", "username": "other"}, {"id": "2", "username": "stories"}])
+    monkeypatch.setattr(a.getpass, "getpass", lambda q: "EAAx")
+    monkeypatch.setattr("builtins.input", lambda q: "y" if "@stories" in q else "n")
+    monkeypatch.setattr(a.sys, "argv", ["x"])
+    a.main()
+    assert (tmp_path / ".env").read_text(encoding="utf-8") == "GEMINI_API_KEY_2=k\nIG_USER_ID=2\nIG_ACCESS_TOKEN=EAAx\n"
